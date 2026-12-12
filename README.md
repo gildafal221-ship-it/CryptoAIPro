@@ -10,12 +10,13 @@ prices, candlestick chart with indicators, order book, futures info, demo tradin
 
 ```
 CryptoAIPro/
+├── docs/index.html              # the whole UI (HTML/CSS/JS), also served by GitHub Pages
 ├── project.yml                  # XcodeGen config
 └── CryptoAIPro/
     ├── CryptoAIProApp.swift     # @main entry
     ├── ContentView.swift
     ├── CryptoDashboard.swift    # WKWebView wrapper
-    └── Resources/index.html     # the whole UI (HTML/CSS/JS)
+
 ```
 
 ## Run
@@ -31,7 +32,7 @@ Then pick a simulator or device in Xcode and press Run.
 
 ## Edit the UI in a browser
 
-`Resources/index.html` is a normal web page. You can open it directly in a browser to test it.
+`docs/index.html` is a normal web page. You can open it directly in a browser to test it.
 
 ## Notes
 
