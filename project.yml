@@ -1,0 +1,19 @@
+name: CryptoAIPro
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  CryptoAIPro:
+    type: application
+    platform: iOS
+    sources:
+      - CryptoAIPro
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.CryptoAIPro
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait

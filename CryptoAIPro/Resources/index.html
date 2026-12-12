@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#181a20">
+<title>CryptoAI Pro</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+:root{
+ --bg:#181a20;--bg2:#0b0e11;--panel:#1e2329;--panel2:#2b3139;--panel3:#32383f;
+ --line:#2b3139;--line2:#474d57;--text:#eaecef;--text2:#b7bdc6;
+ --muted:#848e9c;--muted2:#5e6673;
+ --yellow:#fcd535;--yellow2:#e8c21c;--green:#0ecb81;--red:#f6465d;
+ --radius:4px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);
+ font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+ font-size:14px;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:var(--panel3);border-radius:4px}
+.num{unicode-bidi:plaintext}
+
+.strip{background:#1b1f26;border-bottom:1px solid var(--line);font-size:12px;color:var(--text2);
+ display:flex;align-items:center;gap:10px;padding:8px 18px;position:relative;z-index:40}
+.strip b{color:var(--yellow);font-weight:600}
+.strip .x{margin-inline-start:auto;color:var(--muted);padding:0 4px}
+
+.hdr{position:sticky;top:0;z-index:50;background:var(--panel);border-bottom:1px solid var(--line);
+ display:flex;align-items:center;height:60px;padding:0 16px;gap:4px}
+.brand{display:flex;align-items:center;gap:9px;padding-inline-end:14px;flex:0 0 auto}
+.brand b{font-size:17px;letter-spacing:-.3px;font-weight:700}
+.brand b i{color:var(--yellow);font-style:normal}
+.brand svg{display:block}
+
+.nav{display:flex;align-items:center;gap:2px;flex:1 1 auto;min-width:0}
+.nav-item{padding:9px 11px;border-radius:var(--radius);font-size:14px;font-weight:500;
+ color:var(--text2);white-space:nowrap;display:flex;align-items:center;gap:5px}
+.nav-item:hover,.nav-item.on{color:var(--yellow);background:#262b31}
+.nav-item .caret{font-size:9px;color:var(--muted2);transition:transform .15s}
+.nav-item.on .caret{transform:rotate(180deg)}
+
+.hdr-right{display:flex;align-items:center;gap:8px;flex:0 0 auto;margin-inline-start:6px}
+.icon-btn{width:34px;height:34px;border-radius:var(--radius);display:grid;place-items:center;
+ color:var(--text2);font-size:15px}
+.icon-btn:hover{background:#262b31;color:var(--yellow)}
+.btn{border-radius:var(--radius);padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.btn-ghost{color:var(--text2)}
+.btn-ghost:hover{background:#262b31;color:var(--text)}
+.btn-y{background:var(--yellow);color:#181a20}
+.btn-y:hover{background:var(--yellow2)}
+.btn-dark{background:var(--panel2);color:var(--text)}
+.btn-dark:hover{background:var(--panel3)}
+
+.live-chip{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;
+ letter-spacing:.6px;color:var(--muted);padding:5px 9px;border:1px solid var(--line);border-radius:20px}
+.live-chip.on{color:var(--green);border-color:#1d3a2e;background:#10231a}
+.live-chip.warn{color:var(--yellow);border-color:#4a4019;background:#1f1c10}
+.pulse{width:6px;height:6px;border-radius:50%;background:currentColor}
+.live-chip.on .pulse{animation:pulse 1.1s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.7)}}
+
+.mega{position:fixed;left:0;right:0;top:60px;background:var(--panel);
+ border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.55);
+ padding:22px 18px 26px;display:none;z-index:45}
+.mega.open{display:block}
+.mega-inner{max-width:1400px;margin:auto;display:flex;gap:44px;flex-wrap:wrap}
+.mega-col{min-width:180px}
+.mega-col h4{font-size:11px;font-weight:600;letter-spacing:.7px;text-transform:uppercase;
+ color:var(--muted2);margin:0 0 10px}
+.mega-col a{display:block;padding:7px 8px;margin:0 -8px;border-radius:var(--radius);font-size:14px;color:var(--text2)}
+.mega-col a:hover{background:#262b31;color:var(--yellow)}
+
+.ticker{background:var(--bg2);border-bottom:1px solid var(--line);overflow:hidden;
+ height:36px;display:flex;align-items:center}
+.ticker-track{display:flex;gap:26px;white-space:nowrap;animation:slide 44s linear infinite;padding-inline-start:18px}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk{display:flex;align-items:center;gap:7px;font-size:12px}
+.tk b{color:var(--text2);font-weight:600}
+.tk span{font-variant-numeric:tabular-nums}
+
+.wrap{max-width:1400px;margin:auto;padding:20px 16px 0}
+.crumb{font-size:12px;color:var(--muted2);margin-bottom:10px}
+.crumb b{color:var(--muted);font-weight:400}
+h1{font-size:26px;font-weight:700;margin:0 0 6px;letter-spacing:-.4px}
+.sub{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 18px}
+
+.hero{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-bottom:26px}
+.promo{border-radius:8px;padding:22px;min-height:158px;display:flex;flex-direction:column;
+ justify-content:flex-end;position:relative;overflow:hidden;border:1px solid var(--line)}
+.promo h3{margin:0 0 6px;font-size:19px;font-weight:700;line-height:1.25}
+.promo p{margin:0 0 12px;font-size:12.5px;color:#cbd2da;line-height:1.5}
+.promo .cta{align-self:flex-start;background:var(--yellow);color:#181a20;font-weight:700;
+ font-size:12.5px;padding:7px 13px;border-radius:var(--radius)}
+.promo .glow{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55}
+.p1{background:linear-gradient(135deg,#1f2f4d,#2a1f3d)}
+.p1 .glow{width:180px;height:180px;background:#3d6bd8;top:-60px;inset-inline-end:-40px}
+.p2{background:linear-gradient(135deg,#2b2110,#1a1a1a)}
+.p2 .glow{width:140px;height:140px;background:#fcd535;top:-50px;inset-inline-end:-30px}
+.p3{background:linear-gradient(135deg,#10241c,#151a1f)}
+.p3 .glow{width:140px;height:140px;background:#0ecb81;top:-50px;inset-inline-end:-30px}
+
+.home-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.card-h{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.card-h h3{font-size:15px;font-weight:700;margin:0}
+.card-h .more{margin-inline-start:auto;font-size:12px;color:var(--muted)}
+.card-h .more:hover{color:var(--yellow)}
+
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:6px;overflow-x:auto}
+.tab{padding:11px 12px;font-size:13.5px;font-weight:500;color:var(--muted);
+ border-bottom:2px solid transparent;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab.on{color:var(--yellow);border-bottom-color:var(--yellow);font-weight:600}
+
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:12px;font-weight:500;color:var(--muted);text-align:end;padding:10px 8px;
+ white-space:nowrap;border-bottom:1px solid var(--line)}
+th:first-child{text-align:start}
+td{padding:11px 8px;text-align:end;border-bottom:1px solid #22262c;font-size:13.5px}
+td:first-child{text-align:start}
+tbody tr:hover{background:var(--panel2)}
+tbody tr.sel{background:#262b1c}
+.up{color:var(--green)}.dn{color:var(--red)}.flat{color:var(--muted)}
+
+.coin{display:flex;align-items:center;gap:10px}
+.ico{width:28px;height:28px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+ font-size:11px;font-weight:800;color:#fff}
+.coin .nm{font-weight:600;font-size:13.5px;line-height:1.2}
+.coin .sy{font-size:11.5px;color:var(--muted);margin-top:2px}
+.star{color:var(--muted2);font-size:13px;padding-inline-end:2px}
+.star.on{color:var(--yellow)}
+.trade-btn{border:1px solid var(--line2);color:var(--text);border-radius:var(--radius);
+ padding:5px 12px;font-size:12.5px;font-weight:600}
+.trade-btn:hover{border-color:var(--yellow);color:var(--yellow)}
+
+.side-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:12px}
+.side-card h3{font-size:14px;margin:0 0 12px;font-weight:700}
+.side-row{display:flex;align-items:center;gap:9px;padding:8px 0;font-size:13px}
+.side-row .v{margin-inline-start:auto;font-variant-numeric:tabular-nums}
+
+.pair-hdr{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:16px}
+.pair-hdr .px{font-size:30px;font-weight:700;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.pair-hdr .lbl{font-size:11.5px;color:var(--muted);margin-bottom:4px}
+.pair-hdr .val{font-size:13.5px;font-variant-numeric:tabular-nums}
+.flash-up{color:var(--green)}
+.flash-dn{color:var(--red)}
+
+.trade-grid{display:grid;grid-template-columns:200px minmax(0,1fr) 290px 270px;gap:12px;align-items:start}
+.pairs{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.pairs .ph{padding:10px 12px;font-size:11.5px;color:var(--muted);border-bottom:1px solid var(--line)}
+.pair-row{display:flex;justify-content:space-between;padding:8px 12px;font-size:12.5px;
+ border-bottom:1px solid #22262c;font-variant-numeric:tabular-nums}
+.pair-row:hover{background:var(--panel2)}
+.pair-row.on{background:#2a2d1a;color:var(--yellow)}
+.chart-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
+.tf{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.tf button{font-size:12px;padding:5px 9px;border-radius:var(--radius);color:var(--muted)}
+.tf button:hover{background:var(--panel2);color:var(--text)}
+.tf button.on{background:var(--panel2);color:var(--yellow);font-weight:700}
+.chart-box{height:440px;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{width:100%;height:100%;display:block}
+
+.book{font-size:12px;font-variant-numeric:tabular-nums}
+.book .br{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:2.5px 4px}
+.book .br span:nth-child(2){text-align:end}
+.book .br span:last-child{text-align:end;color:var(--muted)}
+.book .hd{color:var(--muted);font-size:11px;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.book .mid{padding:7px 4px;font-size:15px;font-weight:700;border-bottom:1px solid var(--line);
+ margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.booktabs{display:flex;gap:16px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.booktabs button{font-size:13px;font-weight:600;color:var(--muted);padding:0 0 9px;
+ border-bottom:2px solid transparent}
+.booktabs button.on{color:var(--yellow);border-bottom-color:var(--yellow)}
+.trade-line{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;font-size:11.5px;padding:3px 4px}
+.trade-line span:nth-child(2),.trade-line span:nth-child(3){text-align:end;color:var(--muted)}
+
+.order-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
+.bs{display:flex;gap:16px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.bs button{font-size:14px;font-weight:700;padding:8px 2px 10px;color:var(--muted);
+ border-bottom:2px solid transparent}
+.bs button.on-b{color:var(--green);border-bottom-color:var(--green)}
+.bs button.on-s{color:var(--red);border-bottom-color:var(--red)}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:5px}
+.input-wrap{display:flex;align-items:center;background:var(--panel2);border:1px solid var(--line);
+ border-radius:var(--radius);padding:0 10px}
+.input-wrap:focus-within{border-color:var(--yellow)}
+.input-wrap input{flex:1;background:none;border:0;outline:none;padding:10px 0;
+ font-size:13.5px;font-variant-numeric:tabular-nums;min-width:0;text-align:start}
+.input-wrap .unit{font-size:12px;color:var(--muted)}
+.slider{height:4px;background:var(--panel3);border-radius:2px;margin:14px 0 6px;position:relative}
+.slider i{position:absolute;inset:0 55% 0 0;background:var(--yellow);border-radius:2px}
+.slider b{position:absolute;top:-4px;left:45%;width:12px;height:12px;border-radius:50%;
+ background:var(--yellow);border:2px solid var(--panel)}
+.ticks{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted2);margin-bottom:14px}
+.submit{width:100%;padding:11px;border-radius:var(--radius);font-weight:700;font-size:13.5px;color:#181a20}
+.submit.b{background:var(--green)}
+.submit.s{background:var(--red);color:#fff}
+.total{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:14px}
+
+/* --- panneau d'explication débutant --- */
+.explain{
+ background:linear-gradient(180deg,#1c2026,#171b21);
+ border:1px solid #3a3418;border-inline-start:3px solid var(--yellow);
+ border-radius:8px;padding:16px;margin:16px 0;
+}
+.explain h4{margin:0 0 4px;font-size:14px;display:flex;align-items:center;gap:8px}
+.explain h4 .b{
+ background:var(--yellow);color:#181a20;font-size:10px;font-weight:800;
+ padding:2px 6px;border-radius:3px;letter-spacing:.5px
+}
+.explain .lead{color:var(--muted);font-size:12px;margin:0 0 12px}
+.explain .row{display:flex;gap:10px;padding:9px 0;border-top:1px solid #262b31;font-size:13px;line-height:1.65}
+.explain .row:first-of-type{border-top:0}
+.explain .k{
+ flex:0 0 auto;font-size:10.5px;font-weight:700;color:var(--muted2);
+ text-transform:uppercase;letter-spacing:.5px;padding-top:2px;min-width:78px
+}
+.explain .row p{margin:0;color:var(--text2)}
+.explain .row p b{color:var(--text)}
+.explain .tip{
+ margin-top:12px;padding-top:11px;border-top:1px solid #262b31;
+ font-size:12.5px;color:#d9c67a;line-height:1.65
+}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.gloss div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px}
+.gloss dt{font-weight:700;font-size:13px;margin-bottom:5px;color:var(--text)}
+.gloss dd{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
+
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+.feat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px}
+.feat .fi{font-size:20px;color:var(--yellow);margin-bottom:10px}
+.feat h4{margin:0 0 7px;font-size:14px}
+.feat p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.note{background:#1f1c10;border:1px solid #4a4019;color:#e6d491;padding:12px 14px;
+ border-radius:6px;font-size:12.5px;line-height:1.65;margin:14px 0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.55fr);gap:14px}
+.hint{display:block;font-size:11.5px;line-height:1.7;color:#c9a914;margin-top:4px;white-space:pre-line}
+.muted{color:var(--muted)}.y{color:var(--yellow)}
+
+footer{border-top:1px solid var(--line);margin-top:34px;padding:30px 16px 26px;background:var(--bg2)}
+.fcols{max-width:1400px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.fcols h5{font-size:12px;margin:0 0 10px;color:var(--text)}
+.fcols a{display:block;font-size:12px;color:var(--muted);padding:4px 0}
+.fcols a:hover{color:var(--yellow)}
+.fbar{max-width:1400px;margin:24px auto 0;padding-top:16px;border-top:1px solid var(--line);
+ display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted2)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--panel3);
+ color:var(--text);padding:10px 18px;border-radius:6px;font-size:13px;opacity:0;
+ transition:.22s;pointer-events:none;z-index:99;border:1px solid var(--line2)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+body.light{--bg:#fafafa;--bg2:#fff;--panel:#fff;--panel2:#f5f5f5;--panel3:#eaecef;
+ --line:#eaecef;--line2:#d6d9dd;--text:#1e2329;--text2:#474d57;--muted:#707a8a;--muted2:#9aa3ae}
+body.light .hdr,body.light .strip,body.light .mega,body.light footer{background:#fff}
+body.light .note{background:#fff9e5;border-color:#f0e0a8;color:#6b5712}
+body.light .explain{background:#fffdf3;border-color:#f0e0a8;border-inline-start-color:var(--yellow)}
+
+body[dir="rtl"] .explain .k{text-align:start}
+body[dir="rtl"]{letter-spacing:0}
+
+@media(max-width:1180px){.trade-grid{grid-template-columns:minmax(0,1fr) 290px}.pairs{display:none}}
+@media(max-width:980px){.hero{grid-template-columns:1fr 1fr}.promo:first-child{grid-column:1/-1}
+ .home-grid{grid-template-columns:1fr}.feats{grid-template-columns:1fr 1fr}.gloss{grid-template-columns:1fr}
+ .split{grid-template-columns:1fr}.trade-grid{grid-template-columns:1fr}.fcols{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.nav{overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+ .brand b{display:none}.hdr{height:54px;padding:0 8px}.mega{top:54px}
+ .strip{font-size:11px;padding:7px 10px}.hero{grid-template-columns:1fr}
+ .feats{grid-template-columns:1fr}.wrap{padding:14px 10px 0}h1{font-size:21px}
+ th,td{padding:9px 6px;font-size:12.5px}.btn{padding:7px 10px;font-size:12px}
+ .hdr-right .btn-ghost{display:none}.live-chip span:last-child{display:none}
+ .explain .k{min-width:64px;font-size:9.5px}}
+@media(max-width:680px){.hdr{flex-wrap:wrap;height:auto;padding:6px 8px}.hdr-right{margin-inline-start:auto;gap:4px}
+ .nav{order:3;flex:1 0 100%}#regBtn{display:none}.mega{max-height:65vh;overflow-y:auto}}
+.bot{max-width:100%;height:auto}
+.bot-body{animation:float 3s ease-in-out infinite}
+.bot-eyes{animation:blink 4s infinite;transform-origin:100px 83px}
+.bot-lamp{animation:pulse 1.4s infinite;transform-origin:100px 15px}
+.bot-say{font-size:12px;font-weight:700;color:#e0f2fe;text-align:center;margin:2px 0 10px}
+body.light .bot-say{color:#0f172a}
+@keyframes float{50%{transform:translateY(-7px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+/* --- سبک صفحهٔ صرافی: زمینهٔ تیره، تیتر درشت، تأکید زرد --- */
+body:not(.light){--bg:#0b0e11;--panel:#181a20;--bg2:#0b0e11}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",sans-serif}
+.promo.p1{background:none;border:0;text-align:center;align-items:center;padding:12px 8px 26px}
+.promo.p1 .glow{display:none}
+.promo.p1 h3{font-size:34px;line-height:1.2;font-weight:800;letter-spacing:-.5px;color:var(--yellow);margin:6px 0 12px}
+.promo.p1 p{font-size:15px;color:var(--text2);max-width:520px;margin-bottom:18px}
+.promo.p1 .cta{align-self:stretch;max-width:420px;width:100%;margin:auto;padding:14px;font-size:15px;border-radius:8px;cursor:pointer}
+.feat,.side-card,.card{border-radius:16px}
+body[dir="rtl"] .promo.p1 h3{letter-spacing:0}
+body.light .promo.p1 h3{color:var(--text)}
+/* --- فونت رسمی فارسی --- */
+body[dir="rtl"],body[dir="rtl"] button,body[dir="rtl"] input,body[dir="rtl"] select{font-family:"Vazirmatn",-apple-system,sans-serif}
+body[dir="rtl"]{line-height:1.8}
+.card{overflow-x:auto;min-width:0}.home-grid>*{min-width:0}
+@media(max-width:680px){.home-grid{grid-template-columns:minmax(0,1fr)}
+ .card table th:nth-child(4),.card table td:nth-child(4),.card table th:nth-child(5),.card table td:nth-child(5){display:none}
+ td .hint{font-size:10.5px;max-width:130px;white-space:normal}}
+</style>
+</head>
+<body>
+
+<div class="strip" id="strip">
+ <b data-l>جدید</b> <span data-l>بازار را به‌صورت زنده دنبال کنید.</span>
+ <span class="x" onclick="document.getElementById('strip').remove()">✕</span>
+</div>
+
+<header class="hdr">
+ <a class="brand" href="#" data-go="home">
+  <svg width="28" height="28" viewBox="26 6 148 136" aria-hidden="true"><path d="M100 38V20" stroke="#64748b" stroke-width="6"/><circle cx="100" cy="16" r="10" fill="#fb7185"/><rect x="30" y="38" width="140" height="100" rx="34" fill="#fb923c"/><rect x="45" y="53" width="110" height="70" rx="22" fill="#fff7ed"/><circle cx="78" cy="83" r="12" fill="#1e293b"/><circle cx="122" cy="83" r="12" fill="#1e293b"/><path d="M85 102Q100 116 115 102" fill="none" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/></svg>
+  <b>CryptoAI<i>Pro</i></b>
+ </a>
+
+ <nav class="nav" id="nav"></nav>
+
+ <div class="hdr-right">
+  <button class="icon-btn" onclick="go('search')">🔍</button>
+  <button class="icon-btn" onclick="go('pro')" aria-label="Analyse"><svg width="28" height="28" viewBox="26 6 148 136" aria-hidden="true"><path d="M100 38V20" stroke="#64748b" stroke-width="6"/><circle cx="100" cy="16" r="10" fill="#fb7185"/><rect x="30" y="38" width="140" height="100" rx="34" fill="#fb923c"/><rect x="45" y="53" width="110" height="70" rx="22" fill="#fff7ed"/><circle cx="78" cy="83" r="12" fill="#1e293b"/><circle cx="122" cy="83" r="12" fill="#1e293b"/><path d="M85 102Q100 116 115 102" fill="none" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/></svg></button>
+  <div class="live-chip" id="liveChip"><span class="pulse"></span><span id="liveTxt">…</span></div>
+  <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">☾</button>
+  <select id="lang" class="btn btn-dark" style="padding:7px 6px">
+   <option value="fa">FA</option>
+   <option value="en">EN</option>
+   <option value="fr">FR</option>
+   <option value="tr">TR</option>
+  </select>
+  <button class="btn btn-ghost" onclick="toast(T('loginOnly'))" id="loginBtn">…</button>
+  <button class="btn btn-y" onclick="toast(T('loginOnly'))" id="regBtn">…</button>
+ </div>
+</header>
+
+<div class="mega" id="mega"><div class="mega-inner" id="megaInner"></div></div>
+<div class="ticker" dir="ltr"><div class="ticker-track" id="ticker"></div></div>
+<main class="wrap"><div id="page"></div></main>
+
+<footer>
+ <div class="fcols">
+  <div><h5 data-f="about"></h5><a href="#" data-l>درباره ما</a><a href="#" data-l>فرصت شغلی</a><a href="#" data-l>رسانه</a><a href="#" data-l>انجمن</a></div>
+  <div><h5 data-f="prod"></h5><a href="#" data-l>اسپات</a><a href="#" data-l>فیوچرز</a><a href="#" data-l>سود</a><a href="#" data-l>کیف پول</a></div>
+  <div><h5 data-f="serv"></h5><a href="#" data-l>نهادی</a><a href="#" data-l>API</a><a href="#" data-l>اثبات ذخایر</a><a href="#" data-l>کارمزد</a></div>
+  <div><h5 data-f="supp"></h5><a href="#" data-l>مرکز راهنما</a><a href="#" data-l>چت</a><a href="#" data-l>وضعیت</a><a href="#" data-l>گزارش</a></div>
+  <div><h5 data-f="legal"></h5><a href="#" data-l>شرایط</a><a href="#" data-l>حریم خصوصی</a><a href="#" data-l>کوکی</a><a href="#" data-l>اعلامیه</a></div>
+ </div>
+ <div class="fbar">
+  <span class="dot"></span><span id="status"></span>
+  <span data-l style="margin-inline-start:auto">CryptoAI Pro · رابط بازار — بدون معاملهٔ واقعی</span>
+ </div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+/* ============================================================
+   1) موتور زنده
+   ============================================================ */
+const LIVE_ON = true;
+
+const LIVE = {
+  http: ["https://data-api.binance.vision", "https://api.binance.com"],
+  ws:   ["wss://data-stream.binance.vision/stream", "wss://stream.binance.com:9443/stream"],
+  hi: 0, wi: 0, socket: null, retry: 0, connected: false
+};
+
+const API = {
+  ticker24h: () => LIVE.http[LIVE.hi] + "/api/v3/ticker/24hr?symbols=" + encodeURIComponent(JSON.stringify(COINS.map(c => c.s + "USDT"))),
+  klines: (s,i) => LIVE.http[LIVE.hi] + `/api/v3/klines?symbol=${s}&interval=${i}&limit=500`,
+  depth:  (s)   => LIVE.http[LIVE.hi] + `/api/v3/depth?symbol=${s}&limit=14`,
+  trades: (s)   => LIVE.http[LIVE.hi] + `/api/v3/trades?symbol=${s}&limit=14`
+};
+
+async function apiFetch(url){
+  const r = await fetch(url, {cache:"no-store"});
+  if(!r.ok) throw new Error("http " + r.status);
+  return r.json();
+}
+
+function setChip(mode, label){
+  const chip = document.getElementById("liveChip");
+  chip.className = "live-chip" + (mode === "on" ? " on" : mode === "warn" ? " warn" : "");
+  document.getElementById("liveTxt").textContent = label;
+  document.getElementById("status").textContent =
+    mode === "on"   ? L("اتصال زنده برقرار است") + " · " + new Date().toLocaleTimeString(state.lang)
+  : mode === "warn" ? L("تلاش برای اتصال مجدد…")
+  : L("اتصال برقرار نیست");
+}
+
+function connectSocket(){
+  if(!LIVE_ON) return;
+  try{ if(LIVE.socket) LIVE.socket.close(); }catch(e){}
+
+  const ws = new WebSocket(LIVE.ws[LIVE.wi] + "?streams=" + COINS.map(c => c.s.toLowerCase() + "usdt@miniTicker").join("/"));
+  LIVE.socket = ws;
+
+  ws.onopen = () => { LIVE.connected = true; LIVE.retry = 0; setChip("on","LIVE"); };
+  ws.onerror = () => setChip("warn","…");
+  ws.onclose = () => {
+    LIVE.connected = false;
+    if(!LIVE_ON) return;
+    LIVE.retry++;
+    if(LIVE.retry % 3 === 0) LIVE.wi = (LIVE.wi + 1) % LIVE.ws.length;
+    setChip("warn","…");
+    setTimeout(connectSocket, Math.min(1000 * LIVE.retry, 12000));
+  };
+  ws.onmessage = ev => {
+    let p; try{ p = JSON.parse(ev.data); }catch(e){ return; }
+    const t = p.data;
+    if(!t || !t.s) return;
+    applyTicker(t.s, +t.c, +t.o, +t.q, +t.h, +t.l);
+    schedulePaint();
+  };
+}
+
+function applyTicker(sym, price, open, quoteVol, high, low){
+  if(!COINS.some(c => c.s + "USDT" === sym)) return;
+  if(!Number.isFinite(price) || price <= 0) return;
+  const prev = live[sym];
+  const chg = open > 0 ? (price - open) / open * 100 : prev.c;
+  live[sym] = {
+    p: price,
+    c: Number.isFinite(chg) ? chg : prev.c,
+    v: Number.isFinite(quoteVol) ? quoteVol : prev.v,
+    mc: prev.mc,
+    h: high, l: low,
+    dir: !Number.isFinite(prev.p) ? 0 : Math.sign(price - prev.p)
+  };
+}
+
+let firstLoad = true;
+async function fetchMarket(){
+  try{
+    const all = await apiFetch(API.ticker24h());
+    all.forEach(r => applyTicker(r.symbol, +r.lastPrice, +r.openPrice, +r.quoteVolume, +r.highPrice, +r.lowPrice));
+    if(!LIVE.connected) setChip("warn","REST");
+    if(firstLoad){ firstLoad = false; buildTicker(); if(!["search","pro","convert"].includes(state.page)) render(); }
+    schedulePaint();
+  }catch(e){
+    LIVE.hi = (LIVE.hi + 1) % LIVE.http.length;
+    setChip("warn","…");
+  }
+}
+
+/* --- رنگ‌آمیزی بدون رفرش --- */
+let paintQueued = false, lastExplain = 0;
+function schedulePaint(){
+  if(paintQueued) return;
+  paintQueued = true;
+  requestAnimationFrame(() => { paintQueued = false; paintPrices(); });
+}
+
+function paintPrices(){
+  calcConvert();
+  document.querySelectorAll("[data-px]").forEach(el => {
+    const d = live[el.dataset.px]; if(d) el.textContent = money(d.p);
+  });
+  document.querySelectorAll("[data-chg]").forEach(el => {
+    const d = live[el.dataset.chg]; if(!d) return;
+    el.textContent = pct(d.c);
+    el.className = el.className.replace(/\b(up|dn|flat)\b/g,"").trim() + " " + sign(d.c);
+  });
+  document.querySelectorAll("[data-vol]").forEach(el => {
+    const d = live[el.dataset.vol]; if(d) el.textContent = compact(d.v);
+  });
+  document.querySelectorAll("[data-high]").forEach(el => {
+    const d = live[el.dataset.high]; if(d) el.textContent = money(d.h);
+  });
+  const px = document.getElementById("px");
+  if(px && live[state.pair]){
+    const d = live[state.pair];
+    px.textContent = money(d.p);
+    px.classList.toggle("flash-up", d.dir > 0);
+    px.classList.toggle("flash-dn", d.dir < 0);
+    d.dir = 0;
+    document.title = "CryptoAI Pro";
+    const mid = document.getElementById("mid");
+    if(mid) mid.textContent = money(d.p);
+  }
+  document.querySelectorAll(".tk").forEach(t => {
+    const d = live[t.dataset.tk]; if(!d) return;
+    const s = t.querySelector("span");
+    if(s){ s.textContent = money(d.p) + " " + pct(d.c); s.className = sign(d.c); }
+  });
+  if(Date.now() - lastExplain > 1600){
+    lastExplain = Date.now();
+    paintExplain();
+  }
+}
+
+/* ============================================================
+   2) i18n
+   ============================================================ */
+const I18N = {
+ fa:{
+  high:"سقف ۲۴ ساعته", login:"ورود", register:"ثبت‌نام", loginOnly:"حساب متصل نیست — فقط‌خواندنی",
+  buy:"خرید", markets:"بازارها", trade:"معامله", futures:"فیوچرز", earn:"سود",
+  square:"اسکوئر", more:"بیشتر",
+  name:"نام", price:"قیمت", chg:"۲۴ ساعت", vol:"حجم ۲۴ ساعته", mcap:"ارزش بازار",
+  all:"همه", gainers:"صعودی", losers:"نزولی", watch:"دیده‌بان",
+  topGainers:"بیشترین رشد", topVol:"بیشترین حجم",
+  buySell:"خرید و فروش رمزارز", signupT:"حساب بسازید",
+  signupP:"بازار را دنبال کنید، هشدار بسازید و داده‌های عمومی را ببینید.",
+  marketsTitle:"بازار رمزارزها", marketsSub:"قیمت، تغییرات و حجم عمومی به‌صورت زنده.",
+  spot:"اسپات", adv:"پیشرفته", book:"دفتر سفارش", trades:"معاملات",
+  amount:"مقدار", totalL:"جمع", buyBtn:"خرید BTC", sellBtn:"فروش BTC", avail:"موجود",
+  infoOnly:"فقط‌خواندنی — سفارشی ارسال نمی‌شود",
+  expTitle:"توضیح ساده", expBadge:"نکته",
+  expLead:"اعداد بالا را به زبان ساده بخوانید. این توضیح با دادهٔ زنده به‌روز می‌شود.",
+  kPrice:"قیمت", kMove:"تغییر", kVol:"حجم", kCap:"ارزش بازار", kRange:"دامنه",
+  kBook:"دفتر سفارش", kTip:"نکته",
+  pick:"انتخاب برای توضیح", glossTitle:"واژه‌نامه",
+  secAbout:"درباره", secProd:"محصولات", secServ:"خدمات", secSupp:"پشتیبانی", secLegal:"حقوقی"
+ },
+ en:{
+  high:"24h High", login:"Log In", register:"Register", loginOnly:"Not logged in — read-only",
+  buy:"Buy Crypto", markets:"Markets", trade:"Trade", futures:"Futures", earn:"Earn",
+  square:"Square", more:"More",
+  name:"Name", price:"Price", chg:"24h", vol:"24h Volume", mcap:"Market Cap",
+  all:"All", gainers:"Gainers", losers:"Losers", watch:"Watchlist",
+  topGainers:"Top Gainers", topVol:"Top Volume",
+  buySell:"Buy and sell crypto", signupT:"Create your account",
+  signupP:"Track markets, build alerts and explore public data.",
+  marketsTitle:"Crypto markets", marketsSub:"Live public prices, changes and volumes.",
+  spot:"Spot", adv:"Advanced", book:"Order book", trades:"Trades",
+  amount:"Amount", totalL:"Total", buyBtn:"Buy BTC", sellBtn:"Sell BTC", avail:"Available",
+  infoOnly:"Read-only — no order sent",
+  expTitle:"Plain explanation", expBadge:"TIP",
+  expLead:"Read the numbers above in plain words. This panel follows the live data.",
+  kPrice:"Price", kMove:"Move", kVol:"Volume", kCap:"Market cap", kRange:"Range",
+  kBook:"Order book", kTip:"Tip",
+  pick:"Explain this", glossTitle:"Glossary",
+  secAbout:"About", secProd:"Products", secServ:"Services", secSupp:"Support", secLegal:"Legal"
+ },
+ fr:{
+  high:"Plus haut 24h", login:"Connexion", register:"Inscription", loginOnly:"Compte non connecté — lecture seule",
+  buy:"Acheter", markets:"Marchés", trade:"Trader", futures:"Futures", earn:"Earn",
+  square:"Square", more:"Plus",
+  name:"Nom", price:"Prix", chg:"24h", vol:"Volume 24h", mcap:"Capitalisation",
+  all:"Tous", gainers:"Gagnants", losers:"Perdants", watch:"Suivi",
+  topGainers:"Meilleures hausses", topVol:"Volumes les plus élevés",
+  buySell:"Acheter et vendre", signupT:"Créez votre compte",
+  signupP:"Suivez les marchés, créez des alertes et explorez les données publiques.",
+  marketsTitle:"Marchés des cryptomonnaies", marketsSub:"Prix, variations et volumes publics en direct.",
+  spot:"Spot", adv:"Avancé", book:"Carnet d'ordres", trades:"Transactions",
+  amount:"Montant", totalL:"Total", buyBtn:"Acheter BTC", sellBtn:"Vendre BTC", avail:"Disponible",
+  infoOnly:"Lecture seule — aucun ordre envoyé",
+  expTitle:"Explication simple", expBadge:"ASTUCE",
+  expLead:"Lisez les chiffres ci-dessus en mots simples. Ce panneau suit les données en direct.",
+  kPrice:"Prix", kMove:"Variation", kVol:"Volume", kCap:"Capitalisation", kRange:"Amplitude",
+  kBook:"Carnet", kTip:"Conseil",
+  pick:"Expliquer", glossTitle:"Glossaire",
+  secAbout:"À propos", secProd:"Produits", secServ:"Services", secSupp:"Support", secLegal:"Légal"
+ },
+ tr:{
+  high:"24s Yüksek", login:"Giriş", register:"Kayıt", loginOnly:"Oturum yok — salt okunur",
+  buy:"Kripto Al", markets:"Piyasalar", trade:"İşlem", futures:"Vadeli", earn:"Kazan",
+  square:"Meydan", more:"Daha",
+  name:"Ad", price:"Fiyat", chg:"24s", vol:"24s Hacim", mcap:"Piyasa Değeri",
+  all:"Tümü", gainers:"Yükselenler", losers:"Düşenler", watch:"İzleme",
+  topGainers:"En çok yükselenler", topVol:"En yüksek hacim",
+  buySell:"Kripto al ve sat", signupT:"Hesabını oluştur",
+  signupP:"Piyasaları takip et, alarm kur ve açık verileri incele.",
+  marketsTitle:"Kripto piyasaları", marketsSub:"Canlı açık fiyat, değişim ve hacimler.",
+  spot:"Spot", adv:"Gelişmiş", book:"Emir defteri", trades:"İşlemler",
+  amount:"Miktar", totalL:"Toplam", buyBtn:"BTC Al", sellBtn:"BTC Sat", avail:"Mevcut",
+  infoOnly:"Salt okunur — emir gönderilmez",
+  expTitle:"Basit anlatım", expBadge:"İPUCU",
+  expLead:"Yukarıdaki sayıları sade sözcüklerle okuyun. Bu panel canlı veriyi izler.",
+  kPrice:"Fiyat", kMove:"Hareket", kVol:"Hacim", kCap:"Piyasa değeri", kRange:"Aralık",
+  kBook:"Emir defteri", kTip:"İpucu",
+  pick:"Açıkla", glossTitle:"Sözlük",
+  secAbout:"Hakkında", secProd:"Ürünler", secServ:"Servisler", secSupp:"Destek", secLegal:"Yasal"
+ }
+};
+
+const NAV = [
+ {id:"buy", items:[["خرید با کارت","خرید با حواله","P2P","تبدیل","قیمت رمزارزها"]]},
+ {id:"markets", items:[["نمای کلی","اسپات","رتبه‌بندی","صعودی و نزولی","لیستینگ جدید"]]},
+ {id:"trade", groups:[{t:"پایه",i:["اسپات","مارجین","P2P","تبدیل","دمو"]},
+   {t:"پیشرفته",i:["پیشرفته","DEX","آلفا","ربات‌ها","کپی‌تریدینگ","API"]}]},
+ {id:"futures", items:[["فیوچرز USDⓈ-M","فیوچرز COIN-Ⓜ","آپشن","پول هوشمند"]]},
+ {id:"earn", items:[["نمای کلی","سود ساده","سود پیشرفته","وام"]]},
+ {id:"square", items:[["صفحهٔ اسکوئر","اخبار","تحلیل","انجمن"]]},
+ {id:"more", groups:[{t:"اکوسیستم",i:["Agent OS","لانچ‌پول","مگادراپ","Pay","کیف پول","BNB Chain","خیریه"]},
+   {t:"سازمانی",i:["نهادی","نقدینگی","راهکار API","مدیریت دارایی"]}]}
+];
+
+const DESC = {
+ "خرید با کارت":"روش‌های پرداخت با کارت بانکی و نکاتی که پیش از عملیات باید بررسی شود.",
+ "خرید با حواله":"حواله بانکی و روش‌های پرداخت موجود.",
+ "P2P":"معاملهٔ مستقیم بین کاربران با امانت‌داری و آگهی.",
+ "تبدیل":"تبدیل فوری بین دارایی‌ها، بدون دفتر سفارش.",
+ "قیمت رمزارزها":"قیمت عمومی رمزارزهای پرمعامله.",
+ "نمای کلی":"نمای کلی بازار و شاخص‌های عمومی آن.",
+ "اسپات":"بازار نقدی: قیمت، نمودار، دفتر سفارش و معاملات.",
+ "مارجین":"مفهوم مارجین، وثیقه و مدیریت ریسک.",
+ "دمو":"ثبت سفارش بدون اجرای واقعی.",
+ "پیشرفته":"ابزارهای پیشرفتهٔ خواندن بازار و عمق.",
+ "DEX":"صرافی غیرمتمرکز و سازوکار آن‌چین.",
+ "آلفا":"پروژه‌ها و دارایی‌های نوظهور.",
+ "ربات‌ها":"ربات‌های خودکار، استراتژی و ریسک.",
+ "کپی‌تریدینگ":"دنبال‌کردن استراتژی معامله‌گران و ریسک آن.",
+ "API":"رابط برنامه‌نویسی و جریان‌های عمومی.",
+ "آپشن":"قرارداد اختیار و ویژگی‌های آن.",
+ "پول هوشمند":"شاخص‌های جریان و حرکت‌های بازار.",
+ "سود ساده":"محصولات پس‌انداز رمزارز و ریسک‌ها.",
+ "سود پیشرفته":"محصولات پیشرفته با بازده متغیر.",
+ "وام":"وام با پشتوانهٔ دارایی دیجیتال.",
+ "صفحهٔ اسکوئر":"جریان اخبار و محتوای انجمن.",
+ "اخبار":"موضوعات خبری بازار رمزارز.",
+ "تحلیل":"شاخص‌های عمومی و خواندن روند.",
+ "انجمن":"گفتگو و انتشار محتوای کاربران.",
+ "Agent OS":"ابزارهای هوش مصنوعی، ایجنت و یکپارچه‌سازی.",
+ "لانچ‌پول":"توزیع توکن جدید از طریق استیکینگ.",
+ "مگادراپ":"برنامه‌های عرضهٔ پروژه و پاداش.",
+ "Pay":"پرداخت دیجیتال و کاربرد روزمره.",
+ "کیف پول":"کیف پول، کلید و نگهداری.",
+ "BNB Chain":"اکوسیستم بلاک‌چین BNB Chain.",
+ "خیریه":"ابتکارهای خیریهٔ آن‌چین.",
+ "نهادی":"خدمات برای سازمان‌ها.",
+ "نقدینگی":"نقدینگی، عمق بازار و اثر قیمتی.",
+ "راهکار API":"رابط فنی و محدودیت نرخ.",
+ "مدیریت دارایی":"نگهداری، امانت و مدیریت دارایی.",
+ "فیوچرز USDⓈ-M":"قراردادهای آتی با تسویهٔ استیبل‌کوین.",
+ "فیوچرز COIN-Ⓜ":"قراردادهای آتی با تسویهٔ رمزارز."
+};
+
+const GLOSS = {
+ fa:[["اسپات","خرید یا فروش دارایی که همان لحظه تسویه می‌شود."],
+  ["تغییر ۲۴ ساعته","درصد تغییر قیمت نسبت به ۲۴ ساعت پیش. مثبت یعنی گران‌تر شده."],
+  ["حجم","کل ارزش معاملات در ۲۴ ساعت. حجم بالا یعنی بازار پرجنب‌وجوش است."],
+  ["ارزش بازار","قیمت × تعداد توکن‌های موجود. معیار بزرگی یک ارز."],
+  ["دفتر سفارش","فهرست سفارش‌های خرید و فروش در انتظار اجرا."],
+  ["اسپرد","فاصلهٔ کمترین فروش و بیشترین خرید. کمتر بودنش بهتر است."],
+  ["نمودار شمعی","هر شمع چهار عدد را نشان می‌دهد: باز، بالا، پایین، بسته."],
+  ["نوسان","شدت بالا و پایین رفتن قیمت. نوسان زیاد یعنی ریسک بیشتر."]],
+ en:[["Spot","Buying or selling an asset that settles immediately."],
+  ["24h change","Percent move versus 24 hours ago. Positive means more expensive."],
+  ["Volume","Total traded value in 24h. High volume means an active market."],
+  ["Market cap","Price × circulating supply. A size measure for a coin."],
+  ["Order book","List of pending buy and sell orders."],
+  ["Spread","Gap between best ask and best bid. Smaller is better."],
+  ["Candlestick","Each candle shows open, high, low and close."],
+  ["Volatility","How hard the price swings. More volatility, more risk."]],
+ fr:[["Spot","Achat ou vente réglée immédiatement."],
+  ["Variation 24h","Écart en pourcentage sur 24 h. Positif = plus cher."],
+  ["Volume","Valeur totale échangée en 24 h. Un volume élevé signale un marché actif."],
+  ["Capitalisation","Prix × offre en circulation. Mesure la taille d'un actif."],
+  ["Carnet d'ordres","Liste des ordres d'achat et de vente en attente."],
+  ["Spread","Écart entre meilleure vente et meilleur achat. Plus petit = mieux."],
+  ["Chandelier","Chaque bougie montre ouverture, haut, bas, clôture."],
+  ["Volatilité","Ampleur des mouvements. Plus de volatilité, plus de risque."]],
+ tr:[["Spot","Hemen takas edilen alım veya satım."],
+  ["24s değişim","24 saate göre yüzde değişim. Pozitif = daha pahalı."],
+  ["Hacim","24 saatte işlem gören toplam değer. Yüksek hacim canlı piyasa demek."],
+  ["Piyasa değeri","Fiyat × dolaşımdaki arz. Bir coin'in büyüklük ölçüsü."],
+  ["Emir defteri","Bekleyen alım ve satım emirlerinin listesi."],
+  ["Spread","En iyi satış ile en iyi alış arasındaki fark. Küçük olması iyidir."],
+  ["Mum grafik","Her mum açılış, yüksek, düşük ve kapanışı gösterir."],
+  ["Oynaklık","Fiyatın ne kadar sert dalgalandığı. Yüksek oynaklık, yüksek risk."]]
+};
+
+/* ============================================================
+   3) State
+   ============================================================ */
+const state = {lang:"fa", theme:"dark", page:"home", tab:"all",
+  pair:"BTCUSDT", interval:"1h", side:"buy", bookTab:"book", explain:"BTCUSDT"};
+
+const T = k => (I18N[state.lang] || I18N.fa)[k] || k;
+
+const FA_TR = {"بیت‌کوین": ["Bitcoin", "Bitcoin", "Bitcoin"], "اتریوم": ["Ethereum", "Ethereum", "Ethereum"], "سولانا": ["Solana", "Solana", "Solana"], "ریپل": ["XRP", "XRP", "XRP"], "دوج‌کوین": ["Dogecoin", "Dogecoin", "Dogecoin"], "کاردانو": ["Cardano", "Cardano", "Cardano"], "لایت‌کوین": ["Litecoin", "Litecoin", "Litecoin"], "آوالانچ": ["Avalanche", "Avalanche", "Avalanche"], "چین‌لینک": ["Chainlink", "Chainlink", "Chainlink"], "پولکادات": ["Polkadot", "Polkadot", "Polkadot"], "پالیگان": ["Polygon", "Polygon", "Polygon"], "خرید با کارت": ["Buy with card", "Achat par carte", "Kartla al"], "خرید با حواله": ["Bank transfer", "Virement bancaire", "Banka havalesi"], "تبدیل": ["Convert", "Convertir", "Dönüştür"], "قیمت رمزارزها": ["Crypto prices", "Cours des cryptos", "Kripto fiyatları"], "نمای کلی": ["Overview", "Vue d'ensemble", "Genel bakış"], "اسپات": ["Spot", "Spot", "Spot"], "رتبه‌بندی": ["Rankings", "Classements", "Sıralama"], "صعودی و نزولی": ["Gainers & losers", "Hausses et baisses", "Yükselen ve düşen"], "لیستینگ جدید": ["New listings", "Nouvelles cotations", "Yeni listelenen"], "پایه": ["Basic", "Base", "Temel"], "پیشرفته": ["Advanced", "Avancé", "Gelişmiş"], "مارجین": ["Margin", "Marge", "Marjin"], "دمو": ["Demo", "Démo", "Demo"], "آلفا": ["Alpha", "Alpha", "Alfa"], "ربات‌ها": ["Bots", "Robots", "Botlar"], "کپی‌تریدینگ": ["Copy trading", "Copy trading", "Kopya işlem"], "فیوچرز": ["Futures", "Futures", "Vadeli"], "فیوچرز USDⓈ-M": ["USDⓈ-M Futures", "Futures USDⓈ-M", "USDⓈ-M Vadeli"], "فیوچرز COIN-Ⓜ": ["COIN-Ⓜ Futures", "Futures COIN-Ⓜ", "COIN-Ⓜ Vadeli"], "آپشن": ["Options", "Options", "Opsiyon"], "پول هوشمند": ["Smart money", "Smart money", "Akıllı para"], "سود ساده": ["Simple Earn", "Épargne simple", "Basit kazanç"], "سود پیشرفته": ["Advanced Earn", "Épargne avancée", "Gelişmiş kazanç"], "وام": ["Loans", "Prêts", "Kredi"], "صفحهٔ اسکوئر": ["Square feed", "Fil Square", "Meydan akışı"], "اخبار": ["News", "Actualités", "Haberler"], "تحلیل": ["Analysis", "Analyses", "Analiz"], "انجمن": ["Community", "Communauté", "Topluluk"], "اکوسیستم": ["Ecosystem", "Écosystème", "Ekosistem"], "لانچ‌پول": ["Launchpool", "Launchpool", "Launchpool"], "مگادراپ": ["Megadrop", "Megadrop", "Megadrop"], "کیف پول": ["Wallet", "Portefeuille", "Cüzdan"], "خیریه": ["Charity", "Caritatif", "Hayır işleri"], "سازمانی": ["Business", "Entreprises", "Kurumsal"], "نهادی": ["Institutional", "Institutionnels", "Kurumsal hizmet"], "نقدینگی": ["Liquidity", "Liquidité", "Likidite"], "راهکار API": ["API solutions", "Solutions API", "API çözümleri"], "مدیریت دارایی": ["Asset management", "Gestion d'actifs", "Varlık yönetimi"], "درباره ما": ["About us", "Qui sommes-nous", "Hakkımızda"], "فرصت شغلی": ["Careers", "Carrières", "Kariyer"], "رسانه": ["Press", "Presse", "Basın"], "سود": ["Earn", "Earn", "Kazan"], "اثبات ذخایر": ["Proof of reserves", "Preuve de réserves", "Rezerv kanıtı"], "کارمزد": ["Fees", "Frais", "Ücretler"], "مرکز راهنما": ["Help center", "Centre d'aide", "Yardım merkezi"], "چت": ["Chat", "Chat", "Sohbet"], "وضعیت": ["Status", "État", "Durum"], "گزارش": ["Report", "Signaler", "Bildir"], "شرایط": ["Terms", "Conditions", "Şartlar"], "حریم خصوصی": ["Privacy", "Confidentialité", "Gizlilik"], "کوکی": ["Cookies", "Cookies", "Çerezler"], "اعلامیه": ["Notices", "Avis", "Duyurular"], "جدید": ["New", "Nouveau", "Yeni"], "بازار را به‌صورت زنده دنبال کنید.": ["Follow the market live.", "Suivez le marché en direct.", "Piyasayı canlı izleyin."], "CryptoAI Pro · رابط بازار — بدون معاملهٔ واقعی": ["CryptoAI Pro · market view — no real trading", "CryptoAI Pro · vue du marché — sans trading réel", "CryptoAI Pro · piyasa ekranı — gerçek işlem yok"], "در حال اتصال…": ["Connecting…", "Connexion…", "Bağlanıyor…"], "اتصال زنده برقرار است": ["Live connection", "Connexion en direct", "Canlı bağlantı"], "تلاش برای اتصال مجدد…": ["Reconnecting…", "Reconnexion…", "Yeniden bağlanıyor…"], "اتصال برقرار نیست": ["Not connected", "Non connecté", "Bağlantı yok"], "در حال دریافت داده…": ["Loading data…", "Chargement des données…", "Veri yükleniyor…"], "حساب متصل نیست": ["No account connected", "Aucun compte connecté", "Hesap bağlı değil"], "قیمت زندهٔ رمزارزهای پرمعامله را مقایسه کنید.": ["Compare live prices of popular coins.", "Comparez les cours en direct.", "Popüler coinlerin canlı fiyatlarını karşılaştırın."], "بازارها": ["Markets", "Marchés", "Piyasalar"], "قراردادهای دائمی و دادهٔ عمومی.": ["Perpetual contracts explained.", "Les contrats perpétuels expliqués.", "Sürekli sözleşmeler."], "دیدن": ["View", "Voir", "Gör"], "محصولات پس‌انداز منعطف.": ["Flexible savings products.", "Produits d'épargne flexibles.", "Esnek birikim ürünleri."], "شروع": ["Start", "Commencer", "Başla"], "همه ›": ["All ›", "Tout ›", "Tümü ›"], "دادهٔ عمومی و زنده است؛ روی ردیف‌ها بزنید تا توضیح سادهٔ همان ارز پایین صفحه عوض شود.": ["Live public data. Tap a row to see its explanation below.", "Données publiques en direct. Touchez une ligne pour l'explication.", "Canlı açık veri. Açıklama için bir satıra dokunun."], "اطلاعات و معرفی این بخش.": ["About this section.", "Présentation de cette section.", "Bu bölüm hakkında."], "بخش مستقل. کارکردهایی که به حساب یا سرویس بیرونی نیاز دارند متصل نیستند.": ["Features that need an account are not connected.", "Les fonctions nécessitant un compte ne sont pas connectées.", "Hesap gerektiren özellikler bağlı değil."], "اطلاعات": ["Information", "Informations", "Bilgi"], "توضیح، ویژگی‌ها و نکات مهم این دسته.": ["Description, features and key points.", "Description, fonctions et points clés.", "Açıklama, özellikler ve önemli noktalar."], "مستندات": ["Documentation", "Documentation", "Belgeler"], "جای داده‌ها و مراجع عمومی مربوط به این قابلیت.": ["Public references for this feature.", "Références publiques sur cette fonction.", "Bu özellik için kaynaklar."], "نوع صفحه": ["Page type", "Type de page", "Sayfa türü"], "اطلاعاتی": ["Informational", "Informative", "Bilgilendirme"], "اتصال": ["Connection", "Connexion", "Bağlantı"], "عمومی": ["Public", "Publique", "Herkese açık"], "داده": ["Content", "Contenu", "İçerik"], "متنی": ["Text", "Texte", "Metin"], "سفارش واقعی": ["Real orders", "Ordres réels", "Gerçek emir"], "خیر": ["No", "Non", "Hayır"], "روش‌های پرداخت با کارت بانکی و نکاتی که پیش از عملیات باید بررسی شود.": ["Card payment methods and what to check first.", "Paiement par carte et points à vérifier.", "Kartla ödeme ve dikkat edilecekler."], "حواله بانکی و روش‌های پرداخت موجود.": ["Bank transfer and available payment methods.", "Virement et moyens de paiement disponibles.", "Havale ve ödeme yöntemleri."], "معاملهٔ مستقیم بین کاربران با امانت‌داری و آگهی.": ["Direct trading between users with escrow.", "Échange direct entre utilisateurs avec séquestre.", "Emanet korumalı kullanıcılar arası işlem."], "تبدیل فوری بین دارایی‌ها، بدون دفتر سفارش.": ["Instant conversion between assets, without an order book.", "Conversion instantanée sans carnet d'ordres.", "Emir defteri olmadan anında dönüşüm."], "قیمت عمومی رمزارزهای پرمعامله.": ["Public prices of popular coins.", "Cours publics des cryptos populaires.", "Popüler coinlerin fiyatları."], "نمای کلی بازار و شاخص‌های عمومی آن.": ["Overview of the market.", "Vue d'ensemble du marché.", "Piyasaya genel bakış."], "بازار نقدی: قیمت، نمودار، دفتر سفارش و معاملات.": ["Cash market: price, chart, order book and trades.", "Marché au comptant : prix, graphique, carnet et transactions.", "Spot piyasa: fiyat, grafik, emir defteri ve işlemler."], "مفهوم مارجین، وثیقه و مدیریت ریسک.": ["Margin, collateral and risk management.", "Marge, garantie et gestion du risque.", "Marjin, teminat ve risk yönetimi."], "ثبت سفارش بدون اجرای واقعی.": ["Practice orders without real execution.", "Ordres d'entraînement sans exécution réelle.", "Gerçek olmayan deneme emirleri."], "ابزارهای پیشرفتهٔ خواندن بازار و عمق.": ["Advanced tools for reading the market and depth.", "Outils avancés de lecture du marché.", "Gelişmiş piyasa araçları."], "صرافی غیرمتمرکز و سازوکار آن‌چین.": ["Decentralized exchange and on-chain mechanics.", "Échange décentralisé et fonctionnement on-chain.", "Merkeziyetsiz borsa ve zincir üstü yapı."], "پروژه‌ها و دارایی‌های نوظهور.": ["New and emerging projects.", "Projets émergents.", "Yeni projeler."], "ربات‌های خودکار، استراتژی و ریسک.": ["Automated bots, strategies and risks.", "Robots, stratégies et risques.", "Botlar, stratejiler ve riskler."], "دنبال‌کردن استراتژی معامله‌گران و ریسک آن.": ["Following other traders' strategies and the risks.", "Suivre les stratégies d'autres traders et leurs risques.", "Diğer yatırımcıları kopyalama ve riskleri."], "رابط برنامه‌نویسی و جریان‌های عمومی.": ["Programming interface and public streams.", "Interface de programmation et flux publics.", "Programlama arayüzü ve açık akışlar."], "قرارداد اختیار و ویژگی‌های آن.": ["Option contracts and their features.", "Contrats d'options et caractéristiques.", "Opsiyon sözleşmeleri."], "شاخص‌های جریان و حرکت‌های بازار.": ["Market flow indicators.", "Indicateurs de flux du marché.", "Piyasa akış göstergeleri."], "محصولات پس‌انداز رمزارز و ریسک‌ها.": ["Crypto savings products and risks.", "Produits d'épargne crypto et risques.", "Kripto birikim ürünleri ve riskler."], "محصولات پیشرفته با بازده متغیر.": ["Advanced products with variable returns.", "Produits avancés à rendement variable.", "Değişken getirili ürünler."], "وام با پشتوانهٔ دارایی دیجیتال.": ["Loans backed by digital assets.", "Prêts garantis par des actifs numériques.", "Dijital varlık teminatlı kredi."], "جریان اخبار و محتوای انجمن.": ["News and community feed.", "Fil d'actualités et communauté.", "Haber ve topluluk akışı."], "موضوعات خبری بازار رمزارز.": ["Crypto market news topics.", "Sujets d'actualité crypto.", "Kripto haber başlıkları."], "شاخص‌های عمومی و خواندن روند.": ["Public indicators and trend reading.", "Indicateurs publics et lecture de tendance.", "Göstergeler ve trend okuma."], "گفتگو و انتشار محتوای کاربران.": ["Discussion and user content.", "Discussions et contenus des utilisateurs.", "Tartışma ve kullanıcı içerikleri."], "ابزارهای هوش مصنوعی، ایجنت و یکپارچه‌سازی.": ["AI tools, agents and integrations.", "Outils d'IA, agents et intégrations.", "Yapay zekâ araçları ve entegrasyonlar."], "توزیع توکن جدید از طریق استیکینگ.": ["New token distribution through staking.", "Distribution de nouveaux jetons par staking.", "Staking ile yeni token dağıtımı."], "برنامه‌های عرضهٔ پروژه و پاداش.": ["Project launches and rewards.", "Lancements de projets et récompenses.", "Proje lansmanları ve ödüller."], "پرداخت دیجیتال و کاربرد روزمره.": ["Digital payments for daily use.", "Paiements numériques au quotidien.", "Günlük dijital ödemeler."], "کیف پول، کلید و نگهداری.": ["Wallets, keys and custody.", "Portefeuilles, clés et conservation.", "Cüzdan, anahtar ve saklama."], "اکوسیستم بلاک‌چین BNB Chain.": ["The BNB Chain ecosystem.", "L'écosystème BNB Chain.", "BNB Chain ekosistemi."], "ابتکارهای خیریهٔ آن‌چین.": ["On-chain charity initiatives.", "Initiatives caritatives on-chain.", "Zincir üstü hayır girişimleri."], "خدمات برای سازمان‌ها.": ["Services for organizations.", "Services aux organisations.", "Kurumlara yönelik hizmetler."], "نقدینگی، عمق بازار و اثر قیمتی.": ["Liquidity, market depth and price impact.", "Liquidité, profondeur et impact sur le prix.", "Likidite, derinlik ve fiyat etkisi."], "رابط فنی و محدودیت نرخ.": ["Technical interface and rate limits.", "Interface technique et limites de débit.", "Teknik arayüz ve hız sınırları."], "نگهداری، امانت و مدیریت دارایی.": ["Custody and asset management.", "Conservation et gestion d'actifs.", "Saklama ve varlık yönetimi."], "قراردادهای آتی با تسویهٔ استیبل‌کوین.": ["Futures settled in stablecoins.", "Contrats à terme réglés en stablecoins.", "Stablecoin ile kapanan vadeli işlemler."], "قراردادهای آتی با تسویهٔ رمزارز.": ["Futures settled in crypto.", "Contrats à terme réglés en cryptos.", "Kripto ile kapanan vadeli işlemler."]};
+Object.assign(FA_TR, {"عمق بازار": ["Market depth", "Profondeur du marché", "Piyasa derinliği"], "خط افقی": ["H-Line", "Ligne H", "Yatay çizgi"], "خط روند": ["Trend line", "Tendance", "Trend çizgisi"], "پاک کردن": ["Clear", "Effacer", "Temizle"], "حالت تمرینی با پول مجازی": ["Practice mode with virtual money", "Mode entraînement avec argent virtuel", "Sanal parayla deneme modu"], "سفارش تمرینی ثبت شد": ["Practice order filled", "Ordre d'entraînement exécuté", "Deneme emri gerçekleşti"], "مقدار نامعتبر یا موجودی ناکافی": ["Invalid amount or insufficient balance", "Montant invalide ou solde insuffisant", "Geçersiz miktar veya yetersiz bakiye"], "از": ["From", "De", "Kaynak"], "به": ["To", "Vers", "Hedef"], "محاسبه با قیمت زنده؛ تبدیل واقعی انجام نمی‌شود.": ["Calculated from live prices; nothing is converted.", "Calcul aux cours en direct ; aucune conversion réelle.", "Canlı fiyatla hesap; gerçek dönüşüm yapılmaz."]});
+Object.assign(FA_TR, {"جستجو": ["Search", "Rechercher", "Ara"], "نتیجه‌ای نیست": ["No results", "Aucun résultat", "Sonuç yok"], "دفتر آدرس": ["Address book", "Carnet d'adresses", "Adres defteri"], "نام": ["Name", "Nom", "Ad"], "آدرس کیف پول": ["Wallet address", "Adresse du portefeuille", "Cüzdan adresi"], "شبکه": ["Network", "Réseau", "Ağ"], "ذخیره": ["Save", "Enregistrer", "Kaydet"], "کپی": ["Copy", "Copier", "Kopyala"], "حذف": ["Delete", "Supprimer", "Sil"], "کپی شد": ["Copied", "Copié", "Kopyalandı"], "نام و آدرس را وارد کنید": ["Enter a name and address", "Saisissez un nom et une adresse", "Ad ve adres girin"], "فقط روی همین دستگاه ذخیره می‌شود. هرگز عبارت بازیابی یا کلید خصوصی را اینجا ننویسید.": ["Saved on this device only. Never enter a seed phrase or private key.", "Enregistré sur cet appareil uniquement. N'entrez jamais de phrase de récupération ni de clé privée.", "Yalnızca bu cihazda saklanır. Kurtarma ifadesi veya özel anahtar yazmayın."]});
+const L = fa => state.lang === "fa" || !FA_TR[fa] ? fa : FA_TR[fa][["en","fr","tr"].indexOf(state.lang)];
+
+const COINS = [
+ {s:"BTC",n:"بیت‌کوین"},
+ {s:"ETH",n:"اتریوم"},
+ {s:"BNB",n:"BNB"},
+ {s:"SOL",n:"سولانا"},
+ {s:"XRP",n:"ریپل"},
+ {s:"DOGE",n:"دوج‌کوین"},
+ {s:"ADA",n:"کاردانو"},
+ {s:"LTC",n:"لایت‌کوین"},
+ {s:"AVAX",n:"آوالانچ"},
+ {s:"LINK",n:"چین‌لینک"},
+ {s:"DOT",n:"پولکادات"},
+ {s:"POL",n:"پالیگان"}
+];
+const COLORS = {BTC:"#f7931a",ETH:"#627eea",BNB:"#f3ba2f",SOL:"#14f195",XRP:"#23292f",
+ DOGE:"#c3a634",ADA:"#0033ad",LTC:"#a6a9aa",AVAX:"#e84142",LINK:"#2a5ada",
+ DOT:"#e6007a",POL:"#8247e5"};
+
+const live = {};
+COINS.forEach(c => live[c.s+"USDT"] = {p:NaN,c:NaN,v:NaN,mc:NaN,dir:0});
+
+/* ============================================================
+   4) ابزارها
+   ============================================================ */
+const money = n => {
+  const x = Number(n); if(!Number.isFinite(x)) return "--";
+  const d = x >= 1000 || x === 0 ? 2 : x >= 1 ? 3 : 5;
+  return "$" + x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+};
+const num = n => Number.isFinite(Number(n))
+  ? Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}) : "--";
+const compact = n => n !== null && Number.isFinite(Number(n))
+  ? Number(n).toLocaleString("en-US",{notation:"compact",maximumFractionDigits:2}) : "--";
+const sign = n => !Number.isFinite(Number(n)) ? "flat" : Number(n) >= 0 ? "up" : "dn";
+const pct = n => !Number.isFinite(Number(n)) ? "--" : (Number(n) >= 0 ? "+" : "") + Number(n).toFixed(2) + "%";
+const nameOf = sym => { const c = COINS.find(x=>x.s+"USDT"===sym); return c ? L(c.n) : sym; };
+
+function toast(m){
+  const t = document.getElementById("toast");
+  t.textContent = m; t.classList.add("on");
+  clearTimeout(t._t); t._t = setTimeout(()=>t.classList.remove("on"), 1900);
+}
+
+/* ============================================================
+   5) مولد توضیح ساده
+   ============================================================ */
+function levelVol(v){
+  if(v > 1e10) return "بسیار بالا";
+  if(v > 1e9)  return "بالا";
+  if(v > 1e8)  return "متوسط";
+  return "کم";
+}
+function levelVolL(v, lang){
+  if(lang === "fa") return levelVol(v);
+  if(lang === "en") return v > 1e10 ? "very high" : v > 1e9 ? "high" : v > 1e8 ? "moderate" : "low";
+  if(lang === "fr") return v > 1e10 ? "très élevé" : v > 1e9 ? "élevé" : v > 1e8 ? "modéré" : "faible";
+  return v > 1e10 ? "çok yüksek" : v > 1e9 ? "yüksek" : v > 1e8 ? "orta" : "düşük";
+}
+function levelMove(c){
+  const a = Math.abs(c);
+  if(a > 5) return "شدید";
+  if(a > 2) return "محسوس";
+  if(a > 0.5) return "ملایم";
+  return "نزدیک به ثابت";
+}
+function levelMoveL(c, lang){
+  const a = Math.abs(c);
+  if(lang === "fa") return levelMove(c);
+  if(lang === "en") return a > 5 ? "sharp" : a > 2 ? "noticeable" : a > 0.5 ? "mild" : "almost flat";
+  if(lang === "fr") return a > 5 ? "nette" : a > 2 ? "sensible" : a > 0.5 ? "légère" : "quasi nulle";
+  return a > 5 ? "sert" : a > 2 ? "belirgin" : a > 0.5 ? "hafif" : "neredeyse sabit";
+}
+
+function explainHTML(sym){
+  const d = live[sym]; if(!d || !Number.isFinite(d.p)) return `<div class="note">${L("در حال دریافت داده…")}</div>`;
+  const lang = state.lang;
+  const nm = nameOf(sym);
+    const up = d.c >= 0;
+  const per100 = (100 + d.c).toFixed(2);
+
+  const txt = {
+   fa:{
+    price:`قیمت لحظه‌ای <b>${nm}</b> الان <b>${money(d.p)}</b> است. هر عددی که بعداً می‌بینید نسبت به همین قیمت سنجیده می‌شود.`,
+    move: up
+      ? `در ۲۴ ساعت گذشته <b>${Math.abs(d.c).toFixed(2)}٪</b> بالا رفته؛ یعنی هر ۱۰۰ دلار از دیروز، امروز حدود <b>${per100} دلار</b> است. شدت حرکت: ${levelMoveL(d.c,lang)}.`
+      : `در ۲۴ ساعت گذشته <b>${Math.abs(d.c).toFixed(2)}٪</b> پایین آمده؛ یعنی هر ۱۰۰ دلار از دیروز، امروز حدود <b>${per100} دلار</b> است. شدت حرکت: ${levelMoveL(d.c,lang)}.`,
+    vol:`حجم معاملات ۲۴ ساعته <b>${compact(d.v)} دلار</b> است — سطح ${levelVolL(d.v,lang)}. حجم زیاد یعنی خریدار و فروشندهٔ زیادی هست و خروج از معامله راحت‌تر است.`,
+    tip: up
+      ? "نکته: رشد سریع می‌تواند اصلاح هم داشته باشد. با پول آزمایشی شروع کنید و حد ضرر را از قبل تعیین کنید."
+      : "نکته: افت قیمت همیشه فرصت نیست. صبر کنید حجم و روند تثبیت شود و بعد تصمیم بگیرید."
+   },
+   en:{
+    price:`The live price of <b>${nm}</b> is <b>${money(d.p)}</b>. Every other number below is measured against it.`,
+    move: up
+      ? `It rose <b>${Math.abs(d.c).toFixed(2)}%</b> in 24h: $100 yesterday is about <b>$${per100}</b> today. Move strength: ${levelMoveL(d.c,lang)}.`
+      : `It fell <b>${Math.abs(d.c).toFixed(2)}%</b> in 24h: $100 yesterday is about <b>$${per100}</b> today. Move strength: ${levelMoveL(d.c,lang)}.`,
+    vol:`24h volume is <b>$${compact(d.v)}</b> — ${levelVolL(d.v,lang)} level. High volume means many buyers and sellers and easier exits.`,
+    tip: up ? "Tip: fast rallies can correct. Start small and set a stop loss beforehand."
+            : "Tip: a drop is not automatically a bargain. Wait for volume and trend to settle."
+   },
+   fr:{
+    price:`Le prix en direct de <b>${nm}</b> est <b>${money(d.p)}</b>. Les autres chiffres se lisent par rapport à lui.`,
+    move: up
+      ? `Il a monté de <b>${Math.abs(d.c).toFixed(2)}%</b> en 24 h : 100 $ d'hier valent environ <b>${per100} $</b> aujourd'hui. Ampleur : ${levelMoveL(d.c,lang)}.`
+      : `Il a baissé de <b>${Math.abs(d.c).toFixed(2)}%</b> en 24 h : 100 $ d'hier valent environ <b>${per100} $</b> aujourd'hui. Ampleur : ${levelMoveL(d.c,lang)}.`,
+    vol:`Le volume 24 h est de <b>${compact(d.v)} $</b> — niveau ${levelVolL(d.v,lang)}. Un volume élevé facilite les sorties.`,
+    tip: up ? "Conseil : une hausse rapide peut se corriger. Commencez petit et fixez un stop."
+            : "Conseil : une baisse n'est pas une aubaine automatique. Attendez la stabilisation."
+   },
+   tr:{
+    price:`<b>${nm}</b> canlı fiyatı <b>${money(d.p)}</b>. Aşağıdaki her sayı buna göre okunur.`,
+    move: up
+      ? `24 saatte <b>%${Math.abs(d.c).toFixed(2)}</b> yükseldi: dünkü 100 $ bugün yaklaşık <b>${per100} $</b>. Hareket: ${levelMoveL(d.c,lang)}.`
+      : `24 saatte <b>%${Math.abs(d.c).toFixed(2)}</b> düştü: dünkü 100 $ bugün yaklaşık <b>${per100} $</b>. Hareket: ${levelMoveL(d.c,lang)}.`,
+    vol:`24s hacim <b>${compact(d.v)} $</b> — ${levelVolL(d.v,lang)} düzey. Yüksek hacim çıkışı kolaylaştırır.`,
+    tip: up ? "İpucu: hızlı yükseliş düzeltilebilir. Küçük başlayın, stop koyun."
+            : "İpucu: düşüş her zaman fırsat değildir. Hacim ve trend otursun."
+   }
+  }[lang] || {};
+
+  return `<div class="explain">
+   <h4><span class="b">${T("expBadge")}</span>${T("expTitle")} · ${nm}</h4>
+   <p class="lead">${T("expLead")}</p>
+   <div class="row"><span class="k">${T("kPrice")}</span><p>${txt.price}</p></div>
+   <div class="row"><span class="k">${T("kMove")}</span><p>${txt.move}</p></div>
+   <div class="row"><span class="k">${T("kVol")}</span><p>${txt.vol}</p></div>
+   <div class="tip">${txt.tip}</div>
+  </div>`;
+}
+
+function explainBookHTML(){
+  const d = live[state.pair]; if(!d) return "";
+  const lang = state.lang;
+  const spread = lastBook && lastBook.sym === state.pair ? lastBook.spread : NaN;
+  const txt = {
+   fa:{t:`فاصلهٔ بین کمترین فروش و بیشترین خرید حدود <b>${money(spread)}</b> است. هرچه این فاصله کمتر باشد، معامله ارزان‌تر انجام می‌شود.`,
+     b:`ستون قرمز سفارش‌های فروش و ستون سبز سفارش‌های خرید است. عدد بزرگ‌تر در یک سمت یعنی فشار بیشتر همان سمت.`,
+     tip:"نکته: اگر دفتر سفارش یک‌طرفه پر شود، قیمت سریع حرکت می‌کند. حد ضرر را فراموش نکنید."},
+   en:{t:`The gap between best ask and best bid is about <b>${money(spread)}</b>. A smaller gap means cheaper trading.`,
+     b:`Red rows are sell orders, green rows are buy orders. A bigger side means pressure from that side.`,
+     tip:"Tip: a one-sided book moves price fast. Keep a stop loss."},
+   fr:{t:`L'écart entre meilleure vente et meilleur achat est d'environ <b>${money(spread)}</b>. Plus petit = moins cher.`,
+     b:`Lignes rouges = ventes, lignes vertes = achats. Un côté plus lourd indique la pression.`,
+     tip:"Conseil : un carnet déséquilibré fait bouger le prix vite. Gardez un stop."},
+   tr:{t:`En iyi satış ve alış farkı yaklaşık <b>${money(spread)}</b>. Küçük fark daha ucuz işlem demek.`,
+     b:`Kırmızı satış, yeşil alış emirleri. Ağır taraf baskıyı gösterir.`,
+     tip:"İpucu: tek taraflı defter fiyatı hızla oynatır. Stop kullanın."}
+  }[lang] || {};
+
+  return `<div class="explain">
+   <h4><span class="b">${T("expBadge")}</span>${T("expTitle")} · ${T("kBook")}</h4>
+   <div class="row"><span class="k">${T("kBook")}</span><p>${txt.b}</p></div>
+   <div class="row"><span class="k">${T("kPrice")}</span><p>${txt.t}</p></div>
+   <div class="tip">${txt.tip}</div>
+  </div>`;
+}
+
+function paintExplain(){
+  const box = document.getElementById("explainBox");
+  if(box) box.innerHTML = explainHTML(state.explain);
+  const bbox = document.getElementById("bookExplain");
+  if(bbox) bbox.innerHTML = explainBookHTML();
+}
+
+/* ============================================================
+   6) هدر و منو
+   ============================================================ */
+function buildNav(){
+  const nav = document.getElementById("nav");
+  nav.innerHTML = NAV.map(m =>
+    `<button class="nav-item" data-menu="${m.id}">${T(m.id)}<span class="caret">▾</span></button>`
+  ).join("");
+  nav.querySelectorAll(".nav-item").forEach(b => {
+    b.addEventListener("mouseenter", () => openMega(b.dataset.menu, b));
+    b.addEventListener("click", () => openMega(b.dataset.menu, b));
+  });
+  if(nav.dataset.bound) return;
+  nav.dataset.bound = "1";
+  nav.addEventListener("mouseleave", () => setTimeout(() => {
+    if(!document.getElementById("mega").matches(":hover")) closeMega();
+  }, 120));
+  document.getElementById("mega").addEventListener("mouseleave", closeMega);
+}
+
+function openMega(id, btn){
+  const m = NAV.find(x => x.id === id); if(!m) return;
+  const inner = document.getElementById("megaInner");
+  inner.innerHTML = m.groups
+    ? m.groups.map(g => `<div class="mega-col"><h4>${L(g.t)}</h4>${g.i.map(i=>`<a href="#" data-page="${i}">${L(i)}</a>`).join("")}</div>`).join("")
+    : `<div class="mega-col"><h4>${T(id)}</h4>${m.items[0].map(i=>`<a href="#" data-page="${i}">${L(i)}</a>`).join("")}</div>`;
+  document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("on"));
+  btn.classList.add("on");
+  document.getElementById("mega").style.top = document.querySelector(".hdr").getBoundingClientRect().bottom + "px";
+  document.getElementById("mega").classList.add("open");
+  inner.querySelectorAll("[data-page]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault(); closeMega(); go(id === "earn" && a.dataset.page === "نمای کلی" ? "سود ساده" : a.dataset.page);
+  }));
+}
+function closeMega(){
+  document.getElementById("mega").classList.remove("open");
+  document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("on"));
+}
+
+/* ============================================================
+   7) مسیریابی
+   ============================================================ */
+const INTERNAL = ["home","markets","trade","اسپات","پیشرفته","دمو","تبدیل","convert","futures","فیوچرز USDⓈ-M","search","pro"];
+function go(page){
+  if(!INTERNAL.includes(page)){
+    closeMega();
+    const alias = {earn:"سود ساده", square:"صفحهٔ اسکوئر"};
+    window.location.href = officialURL(alias[page] || page);
+    return;
+  }
+  if(page === "دمو"){ state.demo = true; page = "trade"; }
+  else if(page === "اسپات" || page === "پیشرفته" || page === "trade"){ state.demo = state.demo && page === "trade"; page = "trade"; }
+  if(page === "تبدیل") page = "convert";
+  state.page = page; closeMega(); window.scrollTo({top:0}); render();
+}
+document.querySelectorAll("[data-go]").forEach(el =>
+  el.addEventListener("click", e => { e.preventDefault(); go(el.dataset.go); }));
+
+function render(){
+  if(state.page !== "trade") closePairSocket();
+  switch(state.page){
+    case "search": return renderSearch();
+    case "pro": return renderPro();
+    case "futures": case "فیوچرز USDⓈ-M": return renderFutures();
+    case "convert": return renderConvert();
+    case "home": return renderHome();
+    case "markets": return renderMarkets();
+    case "trade": return renderTrade();
+    case "futures": return renderInfo("فیوچرز USDⓈ-M");
+    case "earn": return renderInfo("سود ساده");
+    case "square": return renderInfo("صفحهٔ اسکوئر");
+    default: return renderInfo(state.page);
+  }
+}
+
+/* ============================================================
+   8) صفحه‌ها
+   ============================================================ */
+function coinRow(sym){
+  const s = sym.replace("USDT","");
+  const d = live[sym]; if(!d) return "";
+  const c = COINS.find(x => x.s === s);
+  return `<tr class="${state.explain===sym?"sel":""}" data-explain-row="${sym}">
+   <td><div class="coin">
+    <span class="star ${state.fav?.has?.(sym)?"on":""}" data-fav="${sym}">★</span>
+    <span class="ico" style="background:${COLORS[s]||"#444"}">${s.slice(0,2)}</span>
+    <span><span class="nm">${c?L(c.n):s}</span><span class="sy">${s}</span><span class="hint" data-hint="${sym}">${rowHint(sym)}</span></span>
+   </div></td>
+   <td data-px="${sym}">${money(d.p)}</td>
+   <td class="${sign(d.c)}" data-chg="${sym}">${pct(d.c)}</td>
+   <td class="muted" data-vol="${sym}">${compact(d.v)}</td>
+   <td class="muted" data-high="${sym}">${money(d.h)}</td>
+   <td><button class="trade-btn" data-trade="${sym}">${T("trade")}</button></td>
+  </tr>`;
+}
+
+function bindRows(root){
+  root.querySelectorAll("[data-trade]").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation(); state.pair = b.dataset.trade; go("trade");
+  }));
+  root.querySelectorAll("[data-explain-row]").forEach(r => r.addEventListener("click", () => {
+    state.explain = r.dataset.explainRow;
+    root.querySelectorAll("tr").forEach(t=>t.classList.remove("sel"));
+    r.classList.add("sel");
+    paintExplain();
+  }));
+}
+
+function renderHome(){
+  const top = [...COINS].sort((a,b)=>(live[b.s+"USDT"].c||0)-(live[a.s+"USDT"].c||0)).slice(0,4);
+  const vol = [...COINS].sort((a,b)=>(live[b.s+"USDT"].v||0)-(live[a.s+"USDT"].v||0)).slice(0,4);
+
+  document.getElementById("page").innerHTML = `
+  ${introHTML()}
+
+  <div class="home-grid">
+   <div>
+    <div class="card">
+     <div class="card-h">
+      <h3>${T("marketsTitle")}</h3>
+      <span class="more" data-go2="markets">${L("همه ›")}</span>
+     </div>
+     <table>
+      <thead><tr><th>${T("name")}</th><th>${T("price")}</th><th>${T("chg")}</th>
+       <th>${T("vol")}</th><th>${T("high")}</th><th></th></tr></thead>
+      <tbody>${COINS.slice(0,8).map(c=>coinRow(c.s+"USDT")).join("")}</tbody>
+     </table>
+    </div>
+    <div id="explainBox">${explainHTML(state.explain)}</div>
+   </div>
+
+   <div>
+    <div class="side-card"><h3>${T("topGainers")}</h3>
+     ${top.map(c=>`<div class="side-row">
+      <span class="ico" style="background:${COLORS[c.s]};width:22px;height:22px;font-size:9px">${c.s.slice(0,2)}</span>
+      <b>${c.s}</b><span class="v up" data-chg="${c.s}USDT">${pct(live[c.s+"USDT"].c)}</span></div>`).join("")}
+    </div>
+    <div class="side-card"><h3>${T("topVol")}</h3>
+     ${vol.map(c=>`<div class="side-row">
+      <span class="ico" style="background:${COLORS[c.s]};width:22px;height:22px;font-size:9px">${c.s.slice(0,2)}</span>
+      <b>${c.s}</b><span class="v muted">${compact(live[c.s+"USDT"].v)}</span></div>`).join("")}
+    </div>
+    <div class="side-card"><h3>${T("signupT")}</h3>
+     <p class="muted" style="font-size:12.5px;line-height:1.6;margin:0 0 12px">${T("signupP")}</p>
+     <button class="btn btn-y" style="width:100%" onclick="toast(T('loginOnly'))">${T("register")}</button>
+    </div>
+   </div>
+  </div>`;
+
+  document.querySelectorAll("[data-go2]").forEach(e => e.addEventListener("click", ()=>go(e.dataset.go2)));
+  bindRows(document.getElementById("page"));
+}
+
+function renderMarkets(){
+  const val = (c,k) => live[c.s+"USDT"][k] || 0;
+  const list = state.tab === "gainers" ? [...COINS].sort((a,b)=>val(b,"c")-val(a,"c"))
+    : state.tab === "losers" ? [...COINS].sort((a,b)=>val(a,"c")-val(b,"c"))
+    : state.tab === "vol" ? [...COINS].sort((a,b)=>val(b,"v")-val(a,"v"))
+    : COINS;
+
+  document.getElementById("page").innerHTML = `
+  <div class="crumb"><b>CryptoAI Pro</b> / ${T("markets")}</div>
+  <h1>${T("marketsTitle")}</h1>
+  <p class="sub">${T("marketsSub")}</p>
+
+  <div class="card">
+   <div class="tabs">
+    <button class="tab ${state.tab==="all"?"on":""}" data-tab="all">${T("all")}</button>
+    <button class="tab ${state.tab==="gainers"?"on":""}" data-tab="gainers">${T("gainers")}</button>
+    <button class="tab ${state.tab==="losers"?"on":""}" data-tab="losers">${T("losers")}</button>
+    <button class="tab ${state.tab==="vol"?"on":""}" data-tab="vol">${T("vol")}</button>
+   </div>
+   <table>
+    <thead><tr><th>${T("name")}</th><th>${T("price")}</th><th>${T("chg")}</th>
+     <th>${T("vol")}</th><th>${T("high")}</th><th></th></tr></thead>
+    <tbody>${list.map(c=>coinRow(c.s+"USDT")).join("")}</tbody>
+   </table>
+  </div>
+
+  <div id="explainBox">${explainHTML(state.explain)}</div>
+
+  <div class="note">${L("دادهٔ عمومی و زنده است؛ روی ردیف‌ها بزنید تا توضیح سادهٔ همان ارز پایین صفحه عوض شود.")}</div>`;
+
+  document.querySelectorAll("[data-tab]").forEach(b =>
+    b.addEventListener("click", ()=>{ state.tab = b.dataset.tab; renderMarkets(); }));
+  bindRows(document.getElementById("page"));
+}
+
+function renderTrade(){
+  const sym = state.pair, base = sym.replace("USDT","");
+  const d = live[sym];
+
+  document.getElementById("page").innerHTML = `
+  <div class="crumb"><b>CryptoAI Pro</b> / ${T("trade")} / ${T("spot")} / ${base}_USDT</div>
+  <div class="pair-hdr">
+   <div><div class="lbl">${base} / USDT</div>
+    <div class="px" id="px" data-px="${sym}">${money(d.p)}</div></div>
+   <div><div class="lbl">${T("chg")}</div>
+    <div class="val ${sign(d.c)}" data-chg="${sym}">${pct(d.c)}</div></div>
+   <div><div class="lbl">${T("vol")}</div>
+    <div class="val muted" data-vol="${sym}">${compact(d.v)}</div></div>
+   <div style="margin-inline-start:auto;display:flex;gap:8px;align-items:flex-end">
+    <button class="btn btn-dark">${T("spot")}</button>
+    <button class="btn btn-dark">${T("adv")}</button>
+   </div>
+  </div>
+
+  ${state.demo ? `<div class="note">${L("حالت تمرینی با پول مجازی")}</div>` : ""}
+  <div class="hint" id="hPrice" style="margin-bottom:10px"></div>
+  <div class="trade-grid">
+   <div class="pairs">
+    <div class="ph">${T("watch")}</div>
+    ${COINS.slice(0,10).map(c=>`<div class="pair-row ${c.s+"USDT"===sym?"on":""}" data-pair="${c.s}USDT">
+      <span>${c.s}/USDT</span><span class="${sign(live[c.s+"USDT"].c)}" data-chg="${c.s}USDT">${pct(live[c.s+"USDT"].c)}</span></div>`).join("")}
+   </div>
+
+   <div class="chart-card">
+    <div class="tf">${["1m","5m","15m","1h","4h","1d","1w"].map(t=>
+      `<button class="${state.interval===t?"on":""}" data-tf="${t}">${t}</button>`).join("")}</div>
+    <div class="tf">${Object.keys(ind).map(k=>`<button class="${ind[k]?"on":""}" data-ind="${k}">${k}</button>`).join("")}
+     <button data-zoom="0.75">＋</button><button data-zoom="1.33">－</button><button data-zoom="0">⟲</button></div>
+    <div class="tf">${[["h","خط افقی"],["t","خط روند"],["x","پاک کردن"]].map(([k,n])=>`<button class="${tool===k?"on":""}" data-tool="${k}">${L(n)}</button>`).join("")}</div>
+    <div class="chart-box" dir="ltr"><canvas id="chart"></canvas></div>
+    <div class="hint" id="hChart"></div>
+    <div class="ph muted" style="margin:12px 0 4px">${L("عمق بازار")}</div>
+    <div style="height:170px" dir="ltr"><canvas id="depth"></canvas></div>
+    <div class="hint" id="hDepth"></div>
+   </div>
+
+   <div class="card">
+    <div class="booktabs">
+     <button class="${state.bookTab==="book"?"on":""}" data-bt="book">${T("book")}</button>
+     <button class="${state.bookTab==="trades"?"on":""}" data-bt="trades">${T("trades")}</button>
+    </div>
+    ${state.bookTab === "book" ? `
+    <div class="book">
+     <div class="br hd"><span>${T("price")}</span><span>${T("amount")}</span><span>${T("totalL")}</span></div>
+     <div id="asks"></div>
+     <div class="mid" id="mid">${money(d.p)}</div>
+     <div id="bids"></div>
+    </div>` : `<div id="trades" class="book"></div><div class="hint" id="hTrades"></div>`}
+   </div>
+
+   <div class="order-card">
+    <div class="bs">
+     <button class="${state.side==="buy"?"on-b":""}" data-side="buy">${T("buyBtn").replace("BTC","").trim()}</button>
+     <button class="${state.side==="sell"?"on-s":""}" data-side="sell">${T("sellBtn").replace("BTC","").trim()}</button>
+    </div>
+    <div class="field"><label>${T("avail")}</label>
+     <div class="muted" style="font-size:13px">${availText(base)}</div></div>
+    <div class="field"><label>${T("price")} (USDT)</label>
+     <div class="input-wrap"><input id="oPrice" value="${Number.isFinite(d.p) ? d.p : ""}" inputmode="decimal"><span class="unit">USDT</span></div></div>
+    <div class="field"><label>${T("amount")} (${base})</label>
+     <div class="input-wrap"><input id="oAmt" placeholder="0.00" inputmode="decimal"><span class="unit">${base}</span></div></div>
+    <div class="total"><span>${T("totalL")}</span><span id="oTotal">-- USDT</span></div>
+    <button class="submit ${state.side}" onclick="submitOrder()">
+     ${(state.side==="buy" ? T("buyBtn") : T("sellBtn")).replace("BTC",base)}</button>
+   </div>
+  </div>
+
+  <div id="bookExplain">${explainBookHTML()}</div>
+
+  <h1 style="font-size:18px;margin-top:24px">${T("glossTitle")}</h1>
+  <dl class="gloss">${(GLOSS[state.lang]||GLOSS.fa).map(g=>
+    `<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join("")}</dl>`;
+
+  document.querySelectorAll("[data-pair]").forEach(b =>
+    b.addEventListener("click", ()=>{ state.pair = b.dataset.pair; renderTrade(); }));
+  document.querySelectorAll("[data-tf]").forEach(b =>
+    b.addEventListener("click", ()=>{ state.interval = b.dataset.tf; renderTrade(); }));
+  document.querySelectorAll("[data-side]").forEach(b =>
+    b.addEventListener("click", ()=>{ state.side = b.dataset.side; renderTrade(); }));
+  document.querySelectorAll("[data-bt]").forEach(b =>
+    b.addEventListener("click", ()=>{ state.bookTab = b.dataset.bt; renderTrade(); }));
+
+  const calc = () => {
+    const t = parseFloat(document.getElementById("oPrice").value) * parseFloat(document.getElementById("oAmt").value);
+    document.getElementById("oTotal").textContent = (Number.isFinite(t) ? num(t) : "--") + " USDT";
+  };
+  ["oPrice","oAmt"].forEach(i => document.getElementById(i).addEventListener("input", calc));
+
+  addExtras();
+  bindChart();
+  loadCandles(); loadDepth(); loadTrades(); connectPair();
+}
+
+let wallet = {USDT:10000};
+try{ wallet = JSON.parse(localStorage.getItem("wallet")) || wallet; }catch(e){}
+
+function submitOrder(){
+  if(!state.demo) return toast(T("infoOnly"));
+  const base = state.pair.replace("USDT",""), p = live[state.pair].p;
+  const q = parseFloat(document.getElementById("oAmt").value), cost = q * p;
+  const buy = state.side === "buy";
+  if(!(q > 0) || !Number.isFinite(cost) || (buy ? cost > wallet.USDT : q > (wallet[base]||0))) return toast(L("مقدار نامعتبر یا موجودی ناکافی"));
+  wallet.USDT += buy ? -cost : cost;
+  wallet[base] = (wallet[base]||0) + (buy ? q : -q);
+  try{ localStorage.setItem("wallet", JSON.stringify(wallet)); }catch(e){}
+  renderTrade(); toast(L("سفارش تمرینی ثبت شد") + " @ " + money(p));
+}
+const availText = base => !state.demo ? "— (" + L("حساب متصل نیست") + ")"
+  : num(wallet.USDT) + " USDT · " + (wallet[base]||0).toFixed(6) + " " + base;
+
+function renderConvert(){
+  const opts = sel => ["USDT",...COINS.map(c=>c.s)].map(c=>`<option ${c===sel?"selected":""}>${c}</option>`).join("");
+  document.getElementById("page").innerHTML = `
+  <h1>${L("تبدیل")}</h1><p class="sub">${L("محاسبه با قیمت زنده؛ تبدیل واقعی انجام نمی‌شود.")}</p>
+  <div class="order-card">
+   <div class="field"><label>${L("از")}</label><div class="input-wrap"><input id="cvAmt" value="1" inputmode="decimal"><select id="cvFrom" class="btn btn-dark">${opts("BTC")}</select></div></div>
+   <div class="field"><label>${L("به")}</label><div class="input-wrap"><input id="cvOut" readonly><select id="cvTo" class="btn btn-dark">${opts("USDT")}</select></div></div>
+  </div>`;
+  ["cvAmt","cvFrom","cvTo"].forEach(i => document.getElementById(i).addEventListener("input", calcConvert));
+  calcConvert();
+}
+function calcConvert(){
+  const out = document.getElementById("cvOut"); if(!out) return;
+  const v = i => document.getElementById(i).value;
+  const px = c => c === "USDT" ? 1 : live[c+"USDT"].p;
+  const r = parseFloat(v("cvAmt")) * px(v("cvFrom")) / px(v("cvTo"));
+  out.value = Number.isFinite(r) ? +r.toPrecision(8) : "--";
+}
+
+/* --- تحلیل زندهٔ مبتدی --- */
+const H = {
+ fa:{pos:x=>`قیمت در ${x}٪ دامنهٔ امروز است (۰ = کف، ۱۰۰ = سقف)`, up:"رشد", dn:"افت", flat:"تقریباً ثابت",
+  ma:a=>a?"قیمت بالای میانگین ۲۵ کندل است: روند کوتاه‌مدت رو به بالا.":"قیمت زیر میانگین ۲۵ کندل است: روند کوتاه‌مدت رو به پایین.",
+  rsi:(v,k)=>`RSI = ${v}: `+["فروش زیاد بوده (زیر ۳۰)","محدودهٔ معمولی","خرید زیاد بوده (بالای ۷۰)"][k],
+  macd:a=>a?"MACD: شتاب به سمت بالا.":"MACD: شتاب به سمت پایین.",
+  book:x=>`${x}٪ حجم سفارش‌های نزدیک، خرید است و ${100-x}٪ فروش.`, tr:x=>`در معاملات اخیر ${x}٪ حجم را خریداران شروع کرده‌اند.`,
+  mark:"قیمت مرجع برای محاسبهٔ سود، زیان و لیکوئید شدن.", fund:a=>a?"مثبت: دارندگان خرید (Long) به فروشندگان (Short) هزینه می‌دهند.":"منفی: دارندگان فروش (Short) به خریداران (Long) هزینه می‌دهند.",
+  oi:"تعداد قراردادهای باز. به‌تنهایی جهت قیمت را نشان نمی‌دهد.", fvol:"ارزش معاملات فیوچرز در ۲۴ ساعت.",
+  warn:"این تحلیل خودکار و آموزشی است، توصیهٔ مالی نیست. فیوچرز با اهرم می‌تواند تمام سرمایه را از بین ببرد.",
+  l:["قیمت","قیمت مارک","نرخ تأمین مالی","قراردادهای باز","حجم ۲۴ ساعته"]},
+ en:{pos:x=>`Price is at ${x}% of today's range (0 = low, 100 = high)`, up:"Rising", dn:"Falling", flat:"Almost flat",
+  ma:a=>a?"Price is above the 25-candle average: short-term upward trend.":"Price is below the 25-candle average: short-term downward trend.",
+  rsi:(v,k)=>`RSI = ${v}: `+["heavily sold (below 30)","normal zone","heavily bought (above 70)"][k],
+  macd:a=>a?"MACD: momentum is upward.":"MACD: momentum is downward.",
+  book:x=>`${x}% of nearby order volume is buying, ${100-x}% selling.`, tr:x=>`Buyers initiated ${x}% of recent trade volume.`,
+  mark:"Reference price for profit, loss and liquidation.", fund:a=>a?"Positive: longs pay shorts.":"Negative: shorts pay longs.",
+  oi:"Number of open contracts. It does not show direction by itself.", fvol:"Futures value traded in 24h.",
+  warn:"Automated educational reading, not financial advice. Leveraged futures can lose your whole deposit.",
+  l:["Price","Mark price","Funding rate","Open interest","24h volume"]},
+ fr:{pos:x=>`Le prix est à ${x} % de l'amplitude du jour (0 = bas, 100 = haut)`, up:"En hausse", dn:"En baisse", flat:"Quasi stable",
+  ma:a=>a?"Prix au-dessus de la moyenne 25 bougies : tendance courte haussière.":"Prix sous la moyenne 25 bougies : tendance courte baissière.",
+  rsi:(v,k)=>`RSI = ${v} : `+["fortement vendu (sous 30)","zone normale","fortement acheté (au-dessus de 70)"][k],
+  macd:a=>a?"MACD : élan haussier.":"MACD : élan baissier.",
+  book:x=>`${x} % du volume proche est à l'achat, ${100-x} % à la vente.`, tr:x=>`Les acheteurs ont initié ${x} % du volume récent.`,
+  mark:"Prix de référence pour gains, pertes et liquidation.", fund:a=>a?"Positif : les longs paient les shorts.":"Négatif : les shorts paient les longs.",
+  oi:"Nombre de contrats ouverts. N'indique pas à lui seul la direction.", fvol:"Valeur échangée en futures sur 24 h.",
+  warn:"Lecture automatique et pédagogique, pas un conseil financier. L'effet de levier peut faire perdre tout le dépôt.",
+  l:["Prix","Prix mark","Taux de financement","Positions ouvertes","Volume 24h"]},
+ tr:{pos:x=>`Fiyat günlük aralığın %${x} noktasında (0 = dip, 100 = tepe)`, up:"Yükseliyor", dn:"Düşüyor", flat:"Neredeyse sabit",
+  ma:a=>a?"Fiyat 25 mum ortalamasının üstünde: kısa vadede yukarı.":"Fiyat 25 mum ortalamasının altında: kısa vadede aşağı.",
+  rsi:(v,k)=>`RSI = ${v}: `+["yoğun satış (30 altı)","normal bölge","yoğun alış (70 üstü)"][k],
+  macd:a=>a?"MACD: ivme yukarı.":"MACD: ivme aşağı.",
+  book:x=>`Yakın emir hacminin %${x} kadarı alış, %${100-x} kadarı satış.`, tr:x=>`Son işlem hacminin %${x} kadarını alıcılar başlattı.`,
+  mark:"Kâr, zarar ve tasfiye için referans fiyat.", fund:a=>a?"Pozitif: long tarafı short tarafına öder.":"Negatif: short tarafı long tarafına öder.",
+  oi:"Açık sözleşme sayısı. Tek başına yön göstermez.", fvol:"24 saatlik vadeli işlem değeri.",
+  warn:"Otomatik eğitim amaçlı yorumdur, yatırım tavsiyesi değildir. Kaldıraç tüm paranızı kaybettirebilir.",
+  l:["Fiyat","Mark fiyatı","Fonlama oranı","Açık pozisyon","24s hacim"]}
+};
+function rowHint(sym){
+  const d = live[sym], h = H[state.lang];
+  if(!d || !Number.isFinite(d.p) || !(d.h > d.l)) return "";
+  const x = Math.round(Math.max(0, Math.min(1, (d.p-d.l)/(d.h-d.l)))*100);
+  return (d.c > 0.5 ? "▲ "+h.up : d.c < -0.5 ? "▼ "+h.dn : "● "+h.flat) + " · " + h.pos(x);
+}
+const share = (a,b) => Math.round(a/(a+b)*100);
+function paintHints(){
+  const h = H[state.lang], set = (id,t) => { const e = document.getElementById(id); if(e) e.textContent = t; };
+  document.querySelectorAll("[data-hint]").forEach(e => e.textContent = rowHint(e.dataset.hint));
+  if(state.page !== "trade") return;
+  set("hPrice", rowHint(state.pair));
+  if(candles.length > 30 && candlesKey === state.pair + state.interval){
+    const c = candles.map(k=>k.c), n = c.length-1, r = rsi(c)[n];
+    const dif = ema(c,12).map((v,i)=>v-ema(c,26)[i]), dea = ema(dif,9);
+    set("hChart", [state.interval + ": " + h.ma(c[n] > sma(c,25)[n]), h.rsi(r.toFixed(0), r < 30 ? 0 : r > 70 ? 2 : 1), h.macd(dif[n] > dea[n])].join("\n"));
+  } else set("hChart","");
+  if(fullBook){
+    const sum = a => a.slice(0,100).reduce((t,x)=>t+Number(x[1]),0);
+    set("hDepth", h.book(share(sum(fullBook.bids), sum(fullBook.asks))));
+  }
+  if(tradeSym === state.pair && tradeRows.length){
+    const v = m => tradeRows.filter(t=>t.isBuyerMaker===m).reduce((t,x)=>t+Number(x.qty),0);
+    set("hTrades", h.tr(share(v(false), v(true))));
+  } else set("hTrades","");
+}
+setInterval(paintHints, 1000);
+
+/* --- فیوچرز USDⓈ-M (فقط مشاهده) --- */
+let futSym = "BTCUSDT";
+function renderFutures(){
+  const h = H[state.lang];
+  document.getElementById("page").innerHTML = `
+  <h1>${L("فیوچرز USDⓈ-M")}</h1>
+  <div class="tabs" dir="ltr">${["BTC","ETH","BNB","SOL","XRP","DOGE"].map(c=>`<button class="tab ${futSym===c+"USDT"?"on":""}" data-fut="${c}USDT">${c}</button>`).join("")}</div>
+  <div class="note">${h.warn}</div>
+  ${h.l.map((n,i)=>`<div class="side-card"><div class="muted">${n}</div><div style="font-size:22px;font-weight:700" id="f${i}" dir="ltr">--</div><div class="hint" id="fh${i}"></div></div>`).join("")}
+  <div class="note" id="fErr" hidden></div>`;
+  document.querySelectorAll("[data-fut]").forEach(b => b.addEventListener("click", () => { futSym = b.dataset.fut; renderFutures(); }));
+  loadFutures();
+}
+async function loadFutures(){
+  if(state.page !== "futures" && state.page !== "فیوچرز USDⓈ-M") return;
+  const sym = futSym, h = H[state.lang], base = "https://fapi.binance.com/fapi/v1/";
+  const set = (id,t) => { const e = document.getElementById(id); if(e) e.textContent = t; };
+  try{
+    const [t,p,o] = await Promise.all(["ticker/24hr","premiumIndex","openInterest"].map(x => apiFetch(base + x + "?symbol=" + sym)));
+    if(sym !== futSym) return;
+    const c = +t.priceChangePercent, hi = +t.highPrice, lo = +t.lowPrice, rate = +p.lastFundingRate;
+    set("f0", money(t.lastPrice) + "  " + pct(c));
+    set("fh0", h.pos(Math.round(Math.max(0,Math.min(1,(+t.lastPrice-lo)/((hi-lo)||1)))*100)));
+    set("f1", money(p.markPrice)); set("fh1", h.mark);
+    set("f2", (rate*100).toFixed(4) + "%"); set("fh2", h.fund(rate >= 0));
+    set("f3", compact(o.openInterest) + " " + sym.replace("USDT","")); set("fh3", h.oi);
+    set("f4", "$" + compact(t.quoteVolume)); set("fh4", h.fvol);
+    const e = document.getElementById("fErr"); if(e) e.hidden = true;
+  }catch(err){
+    const e = document.getElementById("fErr");
+    if(e){ e.hidden = false; e.textContent = L("اتصال برقرار نیست"); }
+  }
+}
+setInterval(loadFutures, 3000);
+
+/* --- جستجوی داخلی --- */
+function renderSearch(){
+  document.getElementById("page").innerHTML = `
+  <div class="field"><div class="input-wrap"><input id="q" placeholder="${L("جستجو")}… BTC" autocomplete="off" autocorrect="off"></div></div>
+  <div class="card" id="results"></div>`;
+  const q = document.getElementById("q");
+  q.addEventListener("input", () => showResults(q.value)); q.focus(); showResults("");
+}
+function showResults(text){
+  const norm = t => t.toLowerCase().replace(/ي/g,"ی").replace(/ك/g,"ک").trim();
+  const q = norm(text), hit = (...a) => a.some(x => norm(x).includes(q));
+  const coins = COINS.filter(c => hit(c.s, c.n, L(c.n)));
+  // صفحه‌ها (نام و توضیح)، امکانات و واژه‌نامه
+  const names = [...new Set(NAV.flatMap(m => m.groups ? m.groups.flatMap(g=>g.i) : m.items[0]))];
+  const features = [
+    [PRO[state.lang].t,"pro","analyse analysis تحلیل analiz login inscription"],
+    [T("book"),"trade","book carnet ordres spread دفتر سفارش emir"],
+    [T("trades"),"trade","trades transactions معاملات işlem"],
+    [L("عمق بازار"),"trade","depth profondeur عمق derinlik"],
+    ["MA · EMA · BOLL · RSI · MACD · VOL","trade","indicator indicateur اندیکاتور gösterge chart graphique نمودار grafik"],
+    [L("خط روند")+" · "+L("خط افقی"),"trade","draw dessin line رسم çizim"],
+    [L("فیوچرز USDⓈ-M"),"futures","funding open interest mark فیوچرز vadeli"]
+  ];
+  const pages = !q ? [] : [
+    ...features.filter(f => hit(f[0], f[2])).map(f => ({title:f[0], go:f[1], sub:""})),
+    ...names.filter(p => hit(p, L(p), L(DESC[p]||""))).map(p => ({title:L(p), go:p, sub:L(DESC[p]||"")}))
+  ];
+  const words = !q ? [] : (GLOSS[state.lang]||GLOSS.fa).filter(g => hit(g[0], g[1]));
+  const box = document.getElementById("results");
+  box.innerHTML = coins.map(c => `<div class="side-row" data-coin="${c.s}USDT"><b>${c.s}</b><span class="muted">${L(c.n)}</span><span class="v" data-px="${c.s}USDT">${money(live[c.s+"USDT"].p)}</span></div>`).join("")
+    + pages.map(p => `<div class="side-row" data-goto="${p.go}"><span>${p.title}<span class="muted" style="display:block;font-size:11.5px">${p.sub}</span></span><span class="v muted">›</span></div>`).join("")
+    + words.map(g => `<div class="side-row"><span><b>${g[0]}</b><span class="muted" style="display:block;font-size:12px;line-height:1.6">${g[1]}</span></span></div>`).join("")
+    || `<div class="muted">${L("نتیجه‌ای نیست")}</div>`;
+  box.querySelectorAll("[data-coin]").forEach(e => e.addEventListener("click", () => { state.pair = state.explain = e.dataset.coin; go("trade"); }));
+  box.querySelectorAll("[data-goto]").forEach(e => e.addEventListener("click", () => go(e.dataset.goto)));
+}
+
+/* --- تحلیل پیشرفته: ثبت‌نام --- */
+// آدرس شروع ورود در سرور خودتان (https). تا خالی است، دکمه فقط پیام می‌دهد.
+const AUTH = {google:"", apple:"", github:""};
+const PRO = {
+ fa:{t:"تحلیل پیشرفته",s:"اگر تحلیلی بیشتر و دقیق‌تر از آنچه اینجا ارائه شده می‌خواهید، ثبت‌نام کنید.",w:"ادامه با",off:"ثبت‌نام هنوز فعال نشده است",n:"این بخش در حال آماده‌سازی است. تحلیل‌ها تضمین سود یا توصیهٔ مالی نیستند."},
+ en:{t:"Advanced analysis",s:"Want more detailed analysis than what is shown here? Sign up.",w:"Continue with",off:"Sign-up is not enabled yet",n:"This section is in preparation. Analysis is no profit guarantee or financial advice."},
+ fr:{t:"Analyse avancée",s:"Vous voulez une analyse plus poussée que celle proposée ici ? Inscrivez-vous.",w:"Continuer avec",off:"L'inscription n'est pas encore activée",n:"Cette section est en préparation. L'analyse ne garantit aucun gain et n'est pas un conseil financier."},
+ tr:{t:"Gelişmiş analiz",s:"Burada sunulandan daha ayrıntılı analiz mi istiyorsunuz? Kaydolun.",w:"Şununla devam et:",off:"Kayıt henüz etkin değil",n:"Bu bölüm hazırlanıyor. Analiz kâr garantisi veya yatırım tavsiyesi değildir."}
+};
+function renderPro(){
+  const t = PRO[state.lang];
+  document.getElementById("page").innerHTML = `<div style="text-align:center;margin:8px 0 14px">${robotSVG(250)}</div><h1 style="text-align:center">${t.t}</h1><p class="sub" style="text-align:center">${t.s}</p><div class="order-card">
+  ${[["apple","Apple"],["google","Google"],["github","GitHub"]].map(([k,n]) => AUTH[k]
+    ? `<a class="btn btn-dark" style="display:block;text-align:center;margin-bottom:10px;padding:13px" href="${AUTH[k]}">${t.w} ${n}</a>`
+    : `<button class="btn btn-dark" style="display:block;width:100%;margin-bottom:10px;padding:13px" onclick="toast(PRO[state.lang].off)">${t.w} ${n}</button>`).join("")}
+  </div><div class="note">${t.n}</div>`;
+}
+
+/* --- متن‌های بخش‌های جدید --- */
+const X = {
+ fa:{rows:"ردیف",group:"گروه‌بندی",live:"زنده",stats:"تحلیل دفتر سفارش",spread:"اسپرد",ratio:(b)=>`خرید ${b}٪ · فروش ${100-b}٪ (۱۰۰ سطح نزدیک)`,wall:"بزرگ‌ترین دیوار",bid:"خرید",ask:"فروش",slip:"تخمین لغزش برای مقدار",avg:"میانگین",no:"عمق دریافتی کافی نیست",
+  nSpread:"نکته: اسپرد کمتر یعنی هزینهٔ ورود و خروج کمتر.",nWall:"نکته: سفارش بزرگ ممکن است هر لحظه لغو شود.",nSlip:"تخمین از دفتر فعلی است و کارمزد را حساب نمی‌کند.",
+  flow:"معاملات بزرگ و Delta",min:"حداقل",delta:"Delta از زمان باز کردن صفحه",nDelta:"مثبت: خریداران فعال‌تر بوده‌اند. منفی: فروشندگان. پیش‌بینی نیست.",none:"هنوز معاملهٔ بزرگی دیده نشده",
+  ses:"ساعت بازارهای دنیا (۷ روز اخیر)",sn:["آسیا","اروپا","آمریکا"],nSes:"سهم حجم بایننس در بازه‌های ساعتی UTC. مکان معامله‌گران را نشان نمی‌دهد.",
+  title:"به CryptoAI Pro خوش آمدید",intro:"قیمت زندهٔ بایننس، ابزار خواندن بازار و نکته‌های ساده. این برنامه معاملهٔ واقعی انجام نمی‌دهد و وابسته به بایننس نیست.",
+  hSee:"اینجا چه می‌بینید؟",see:[["بازارها","قیمت، تغییر و حجم زنده","markets"],["اسپات","نمودار، اندیکاتور و دفتر سفارش","اسپات"],["فیوچرز","نرخ تأمین مالی و قراردادهای باز","futures"],["دمو","تمرین با پول مجازی","دمو"],["جستجو","پیدا کردن هر بخش","search"],["تحلیل پیشرفته","ثبت‌نام برای تحلیل بیشتر","pro"]],
+  hNeed:"برای ترید واقعی چه لازم دارید؟",need:["حساب در یک صرافی مجاز در کشور خودتان و احراز هویت","ورود دومرحله‌ای و رمز قوی","پولی که از دست دادنش به زندگی‌تان آسیب نزند","شناخت کارمزد، مالیات و ریسک"],
+  hRoad:"نقشهٔ راه مبتدی",road:[["واژه‌ها را یاد بگیرید","search"],["بازار را تماشا کنید","markets"],["نمودار و دفتر سفارش را بخوانید","اسپات"],["مدتی با دمو تمرین کنید","دمو"],["قبل از پول واقعی، حد ضرر و سقف سرمایه تعیین کنید","دمو"]],
+  hTips:"نکته‌ها",tips:["هیچ‌کس سود را تضمین نمی‌کند؛ مراقب کلاهبرداری باشید.","عبارت بازیابی را به هیچ‌کس ندهید.","در شروع از اهرم دوری کنید."]},
+ en:{rows:"Rows",group:"Grouping",live:"Live",stats:"Order book analysis",spread:"Spread",ratio:(b)=>`Buy ${b}% · Sell ${100-b}% (100 nearest levels)`,wall:"Largest wall",bid:"Bid",ask:"Ask",slip:"Slippage estimate for amount",avg:"average",no:"Not enough depth",
+  nSpread:"Tip: a smaller spread means cheaper entry and exit.",nWall:"Tip: a large order can be cancelled at any moment.",nSlip:"Estimated from the current book; fees not included.",
+  flow:"Large trades and Delta",min:"Minimum",delta:"Delta since opening this page",nDelta:"Positive: buyers were more active. Negative: sellers. Not a forecast.",none:"No large trade seen yet",
+  ses:"World market hours (last 7 days)",sn:["Asia","Europe","America"],nSes:"Share of Binance volume by UTC time window. It does not show where traders are.",
+  title:"Welcome to CryptoAI Pro",intro:"Live Binance prices, market reading tools and simple tips. This app places no real trades and is not affiliated with Binance.",
+  hSee:"What can you see here?",see:[["Markets","Live price, change and volume","markets"],["Spot","Chart, indicators and order book","اسپات"],["Futures","Funding rate and open interest","futures"],["Demo","Practice with virtual money","دمو"],["Search","Find any section","search"],["Advanced analysis","Sign up for deeper analysis","pro"]],
+  hNeed:"What do you need for real trading?",need:["An account on an exchange authorised in your country, with identity check","Two-factor login and a strong password","Money you can afford to lose","Understanding of fees, taxes and risk"],
+  hRoad:"Beginner roadmap",road:[["Learn the words","search"],["Watch the market","markets"],["Read the chart and order book","اسپات"],["Practise in demo for a while","دمو"],["Before real money, set a stop loss and a budget limit","دمو"]],
+  hTips:"Tips",tips:["Nobody can guarantee profit; beware of scams.","Never share your recovery phrase.","Avoid leverage at the start."]},
+ fr:{rows:"Lignes",group:"Regroupement",live:"Direct",stats:"Analyse du carnet",spread:"Spread",ratio:(b)=>`Achat ${b} % · Vente ${100-b} % (100 niveaux proches)`,wall:"Plus gros mur",bid:"Achat",ask:"Vente",slip:"Glissement estimé pour la quantité",avg:"moyenne",no:"Profondeur insuffisante",
+  nSpread:"Astuce : un spread plus petit réduit le coût d'entrée et de sortie.",nWall:"Astuce : un gros ordre peut être annulé à tout moment.",nSlip:"Estimation sur le carnet actuel, hors frais.",
+  flow:"Grosses transactions et Delta",min:"Minimum",delta:"Delta depuis l'ouverture de la page",nDelta:"Positif : acheteurs plus actifs. Négatif : vendeurs. Pas une prévision.",none:"Aucune grosse transaction pour l'instant",
+  ses:"Horaires des marchés (7 derniers jours)",sn:["Asie","Europe","Amérique"],nSes:"Part du volume Binance par tranche horaire UTC. N'indique pas où sont les traders.",
+  title:"Bienvenue sur CryptoAI Pro",intro:"Cours Binance en direct, outils de lecture du marché et astuces simples. L'application ne passe aucun ordre réel et n'est pas affiliée à Binance.",
+  hSee:"Que trouvez-vous ici ?",see:[["Marchés","Prix, variation et volume en direct","markets"],["Spot","Graphique, indicateurs et carnet","اسپات"],["Futures","Financement et positions ouvertes","futures"],["Démo","S'entraîner avec de l'argent virtuel","دمو"],["Recherche","Trouver une section","search"],["Analyse avancée","S'inscrire pour aller plus loin","pro"]],
+  hNeed:"Que faut-il pour trader en réel ?",need:["Un compte sur une plateforme autorisée dans votre pays, avec vérification d'identité","Double authentification et mot de passe solide","De l'argent que vous pouvez vous permettre de perdre","Comprendre les frais, les impôts et les risques"],
+  hRoad:"Feuille de route du débutant",road:[["Apprendre le vocabulaire","search"],["Observer le marché","markets"],["Lire le graphique et le carnet","اسپات"],["S'entraîner un moment en démo","دمو"],["Avant l'argent réel, fixer un stop et un budget","دمو"]],
+  hTips:"Astuces",tips:["Personne ne garantit un gain ; méfiez-vous des arnaques.","Ne partagez jamais votre phrase de récupération.","Évitez l'effet de levier au début."]},
+ tr:{rows:"Satır",group:"Gruplama",live:"Canlı",stats:"Emir defteri analizi",spread:"Spread",ratio:(b)=>`Alış %${b} · Satış %${100-b} (yakın 100 seviye)`,wall:"En büyük duvar",bid:"Alış",ask:"Satış",slip:"Miktar için kayma tahmini",avg:"ortalama",no:"Derinlik yetersiz",
+  nSpread:"İpucu: küçük spread giriş çıkışı ucuzlatır.",nWall:"İpucu: büyük emir her an iptal edilebilir.",nSlip:"Mevcut deftere göre tahmin; ücretler hariç.",
+  flow:"Büyük işlemler ve Delta",min:"En az",delta:"Sayfa açıldığından beri Delta",nDelta:"Pozitif: alıcılar daha aktif. Negatif: satıcılar. Tahmin değildir.",none:"Henüz büyük işlem yok",
+  ses:"Dünya piyasa saatleri (son 7 gün)",sn:["Asya","Avrupa","Amerika"],nSes:"UTC saat dilimine göre Binance hacim payı. Yatırımcıların yerini göstermez.",
+  title:"CryptoAI Pro'ya hoş geldiniz",intro:"Canlı Binance fiyatları, piyasa okuma araçları ve basit ipuçları. Uygulama gerçek işlem yapmaz ve Binance ile bağlantılı değildir.",
+  hSee:"Burada neler var?",see:[["Piyasalar","Canlı fiyat, değişim ve hacim","markets"],["Spot","Grafik, göstergeler ve emir defteri","اسپات"],["Vadeli","Fonlama ve açık pozisyon","futures"],["Demo","Sanal parayla alıştırma","دمو"],["Arama","Bölüm bulma","search"],["Gelişmiş analiz","Daha fazlası için kaydolun","pro"]],
+  hNeed:"Gerçek işlem için ne gerekir?",need:["Ülkenizde yetkili bir borsada kimlik doğrulamalı hesap","İki adımlı giriş ve güçlü şifre","Kaybetmeyi göze alabileceğiniz para","Ücret, vergi ve risk bilgisi"],
+  hRoad:"Yeni başlayan yol haritası",road:[["Terimleri öğrenin","search"],["Piyasayı izleyin","markets"],["Grafik ve emir defterini okuyun","اسپات"],["Bir süre demoda çalışın","دمو"],["Gerçek paradan önce stop ve bütçe belirleyin","دمو"]],
+  hTips:"İpuçları",tips:["Kimse kâr garanti edemez; dolandırıcılığa dikkat.","Kurtarma ifadenizi paylaşmayın.","Başta kaldıraçtan kaçının."]}
+};
+
+/* --- دفتر سفارش --- */
+const ob = {rows:8, group:0, qty:1, min:50000};
+const flow = {sym:"", delta:0, big:[]};
+function groupLevels(a, g, up){
+  if(!g) return a.map(x=>[+x[0],+x[1]]);
+  const m = new Map();
+  a.forEach(x => { const k = +((up ? Math.ceil(x[0]/g) : Math.floor(x[0]/g))*g).toFixed(8); m.set(k,(m.get(k)||0)+ +x[1]); });
+  return [...m];
+}
+function bookRows(book){
+  const src = ob.group && fullBook ? fullBook : book;
+  const make = (a, up) => { let t = 0; return groupLevels(a, ob.group, up).slice(0,ob.rows).map(([p,q]) => ({p,q,t:t+=q})); };
+  const A = make(src.asks,true), B = make(src.bids,false);
+  const max = Math.max(A.length ? A[A.length-1].t : 0, B.length ? B[B.length-1].t : 0) || 1;
+  const html = (r,cls,rgb) => `<div class="br ${cls}" style="background:linear-gradient(to left,rgba(${rgb},.18) ${r.t/max*100}%,transparent 0)"><span>${num(r.p)}</span><span>${r.q.toFixed(4)}</span><span>${r.t.toFixed(3)}</span></div>`;
+  return {asks:A.reverse().map(r=>html(r,"dn","246,70,93")).join(""), bids:B.map(r=>html(r,"up","14,203,129")).join("")};
+}
+function fill(levels, qty){
+  let left = qty, cost = 0;
+  for(const [p,q] of levels){ const u = Math.min(left, +q); cost += u*p; left -= u; if(left <= 1e-12) return cost/qty; }
+  return null;
+}
+function paintStats(){
+  const box = document.getElementById("obStats"); if(!box || !fullBook || !fullBook.asks.length || !fullBook.bids.length) return;
+  const t = X[state.lang], base = state.pair.replace("USDT","");
+  const bid = +fullBook.bids[0][0], ask = +fullBook.asks[0][0], mid = (bid+ask)/2;
+  const sum = a => a.slice(0,100).reduce((n,x)=>n+Number(x[1]),0);
+  const wall = a => a.reduce((m,x)=>+x[1] > +m[1] ? x : m);
+  const line = (n,x) => { const v = fill(fullBook[x], ob.qty); return `<div class="side-row"><span>${n}</span><span class="v">${v === null || !(ob.qty>0) ? t.no : t.avg+" "+money(v)+" ("+(Math.abs(v-mid)/mid*100).toFixed(3)+"%)"}</span></div>`; };
+  const wb = wall(fullBook.bids), wa = wall(fullBook.asks);
+  box.innerHTML = `<div class="side-row"><span>${t.spread}</span><span class="v">${num(ask-bid)} $ (${((ask-bid)/mid*100).toFixed(4)}%)</span></div><div class="hint">${t.nSpread}</div>
+   <div class="side-row">${t.ratio(share(sum(fullBook.bids),sum(fullBook.asks)))}</div>
+   <div class="side-row"><span>${t.wall} · ${t.bid}</span><span class="v up">${money(wb[0])} × ${(+wb[1]).toFixed(3)} ${base}</span></div>
+   <div class="side-row"><span>${t.wall} · ${t.ask}</span><span class="v dn">${money(wa[0])} × ${(+wa[1]).toFixed(3)} ${base}</span></div><div class="hint">${t.nWall}</div>
+   ${line(t.slip+" · "+t.bid,"asks")}${line(t.slip+" · "+t.ask,"bids")}<div class="hint">${t.nSlip}</div>`;
+}
+function addTrade(sym, p, q, time, sell){
+  if(flow.sym !== sym){ flow.sym = sym; flow.delta = 0; flow.big = []; }
+  flow.delta += (sell ? -1 : 1)*q;
+  if(p*q >= 10000){ flow.big.unshift({p,q,time,sell}); flow.big.length = Math.min(flow.big.length,200); }
+}
+function paintFlow(){
+  const box = document.getElementById("flowBox"); if(!box) return;
+  const t = X[state.lang], own = flow.sym === state.pair, d = own ? flow.delta : 0;
+  const rows = (own ? flow.big : []).filter(r => r.p*r.q >= ob.min).slice(0,8);
+  box.innerHTML = `<div class="side-row"><span>${t.delta}</span><span class="v ${sign(d)}" dir="ltr">${d.toFixed(4)} ${state.pair.replace("USDT","")}</span></div><div class="hint">${t.nDelta}</div>`
+   + (rows.map(r=>`<div class="trade-line"><span class="${r.sell?"dn":"up"}">${num(r.p)}</span><span>$${compact(r.p*r.q)}</span><span>${new Date(r.time).toLocaleTimeString()}</span></div>`).join("") || `<div class="muted">${t.none}</div>`);
+}
+async function loadSessions(){
+  const sym = state.pair;
+  try{
+    const k = await apiFetch(LIVE.http[LIVE.hi] + `/api/v3/klines?symbol=${sym}&interval=1h&limit=168`);
+    const box = document.getElementById("sesBox"); if(!box || sym !== state.pair) return;
+    const v = [0,0,0]; k.forEach(x => v[Math.floor(new Date(x[0]).getUTCHours()/8)] += +x[7]);
+    const total = v[0]+v[1]+v[2] || 1;
+    box.innerHTML = v.map((n,i) => { const p = (n/total*100).toFixed(1); return `<div class="side-row"><span>${X[state.lang].sn[i]} <span class="muted" dir="ltr">${["00–08","08–16","16–24"][i]} UTC</span></span><span class="v">${p}%</span></div><div style="height:6px;background:var(--panel3)"><div style="height:6px;width:${p}%;background:var(--yellow)"></div></div>`; }).join("");
+  }catch(e){}
+}
+function addExtras(){
+  const t = X[state.lang], el = document.createElement("div");
+  const sel = (id,vals,cur,label) => `<label class="muted" style="font-size:12px">${label} <select id="${id}" class="btn btn-dark">${vals.map(v=>`<option value="${v}" ${v===cur?"selected":""}>${v||t.live}</option>`).join("")}</select></label>`;
+  const p = live[state.pair].p, unit = Number.isFinite(p) ? Math.pow(10, Math.floor(Math.log10(p))-4) : 1;
+  const groups = [0, +unit.toPrecision(1), +(unit*10).toPrecision(1), +(unit*100).toPrecision(1)];
+  if(!groups.includes(ob.group)) ob.group = 0;
+  el.innerHTML = `<div class="card" style="margin-top:12px"><div class="card-h"><h3>${t.stats}</h3></div>
+    <div class="tf">${sel("obRows",[8,14,20],ob.rows,t.rows)} ${sel("obGroup",groups,ob.group,t.group)}</div>
+    <div class="field"><label>${t.slip} (${state.pair.replace("USDT","")})</label><div class="input-wrap"><input id="obQty" value="${ob.qty}" inputmode="decimal"></div></div><div id="obStats"></div></div>
+   <div class="card" style="margin-top:12px"><div class="card-h"><h3>${t.flow}</h3></div><div class="tf">${sel("obMin",[10000,50000,100000],ob.min,t.min+" $")}</div><div id="flowBox"></div></div>
+   <div class="card" style="margin-top:12px"><div class="card-h"><h3>${t.ses}</h3></div><div id="sesBox">…</div><div class="hint">${t.nSes}</div></div>`;
+  document.getElementById("page").insertBefore(el, document.getElementById("bookExplain"));
+  const on = (id,k) => document.getElementById(id).addEventListener("input", e => { ob[k] = parseFloat(e.target.value) || 0; paintStats(); paintFlow(); loadDepth(); });
+  on("obRows","rows"); on("obGroup","group"); on("obMin","min");
+  document.getElementById("obQty").addEventListener("input", e => { ob.qty = parseFloat(e.target.value) || 0; paintStats(); });
+  paintStats(); paintFlow(); loadSessions();
+}
+setInterval(() => { if(state.page === "trade"){ paintStats(); paintFlow(); } }, 1000);
+
+/* --- صفحهٔ اول: معرفی و نقشهٔ راه --- */
+function introHTML(){
+  const t = X[state.lang];
+  const list = a => a.map(x=>`<div class="side-row">✓ <span>${x}</span></div>`).join("");
+  return `<div class="promo p1" style="margin-bottom:16px"><div class="glow"></div><div style="text-align:center;position:relative">${robotSVG(210)}</div><h3>${t.title}</h3><p>${t.intro}</p><span class="cta" data-go2="markets">${t.see[0][0]} ›</span></div>
+  <h1 style="font-size:18px">${t.hSee}</h1><div class="feats" style="margin-bottom:16px">${t.see.map(x=>`<div class="feat" data-go2="${x[2]}"><h4 class="y">${x[0]} ›</h4><p>${x[1]}</p></div>`).join("")}</div>
+  <div class="side-card"><h3>${t.hRoad}</h3>${t.road.map((x,i)=>`<div class="side-row" data-go2="${x[1]}"><span class="ico" style="background:var(--yellow);color:#181a20">${i+1}</span><span>${x[0]}</span><span class="v muted">›</span></div>`).join("")}</div>
+  <div class="side-card"><h3>${t.hNeed}</h3>${list(t.need)}</div>
+  <div class="side-card"><h3>${t.hTips}</h3>${list(t.tips)}</div>`;
+}
+
+/* --- پیوند به سایت رسمی --- */
+const OFFICIAL = {
+ "خرید با کارت":"crypto/buy","خرید با حواله":"crypto/buy","قیمت رمزارزها":"markets/overview","رتبه‌بندی":"markets/overview","صعودی و نزولی":"markets/overview","لیستینگ جدید":"markets/overview","نمای کلی":"markets/overview",
+ "ربات‌ها":"trading-bots","کپی‌تریدینگ":"copy-trading","وام":"loan","API":"binance-api","راهکار API":"binance-api","لانچ‌پول":"launchpool","نهادی":"vip-institutional-services",
+ "صفحهٔ اسکوئر":"square","اخبار":"square","تحلیل":"square","انجمن":"square","خیریه":"https://www.binance.charity","Pay":"https://pay.binance.com",
+ "مرکز راهنما":"support","کارمزد":"fee","اثبات ذخایر":"proof-of-reserves"
+};
+const siteLang = () => state.lang === "fa" ? "en" : state.lang;
+function officialURL(name){
+  const p = OFFICIAL[name] || "";
+  return p.startsWith("https:") ? p : "https://www.binance.com/" + siteLang() + (p ? "/" + p : "");
+}
+const OPEN = {
+ fa:["باز کردن در سایت رسمی بایننس","صفحهٔ اصلی سایت رسمی بایننس","به سایتی بیرون از این برنامه می‌روید. CryptoAI Pro وابسته به بایننس نیست. خدمات بایننس در برخی کشورهای اتحادیهٔ اروپا، از جمله ایتالیا و فرانسه، متوقف شده است."],
+ en:["Open on the official Binance site","Official Binance home page","You are leaving this app. CryptoAI Pro is not affiliated with Binance. Binance services are suspended in some EU countries, including Italy and France."],
+ fr:["Ouvrir sur le site officiel Binance","Accueil du site officiel Binance","Vous quittez l'application. CryptoAI Pro n'est pas affiliée à Binance. Les services Binance sont suspendus dans certains pays de l'UE, dont l'Italie et la France."],
+ tr:["Resmi Binance sitesinde aç","Resmi Binance ana sayfası","Uygulamadan ayrılıyorsunuz. CryptoAI Pro, Binance ile bağlantılı değildir. Binance hizmetleri İtalya ve Fransa dahil bazı AB ülkelerinde durdurulmuştur."]
+};
+function officialHTML(name){
+  const t = OPEN[state.lang];
+  return `<a class="btn btn-y" style="display:block;text-align:center;margin:14px 0 8px;white-space:normal" href="${officialURL(name)}">${OFFICIAL[name] ? t[0] : t[1]} ↗</a><div class="note">${t[2]}</div>`;
+}
+
+// صفحه‌های توضیحی حذف شدند: مستقیم به سایت رسمی
+/* --- ربات دستیار تحلیلگر (طرح اختصاصی) --- */
+function robotSVG(w){
+  return `<svg class="bot" width="${w}" viewBox="0 0 260 210" aria-hidden="true">
+  <ellipse cx="100" cy="200" rx="62" ry="7" fill="#000" opacity=".25"/>
+  <g class="bot-body">
+   <path d="M100 38V20" stroke="#64748b" stroke-width="5"/><circle class="bot-lamp" cx="100" cy="15" r="8" fill="#fb7185"/>
+   <rect x="68" y="132" width="64" height="48" rx="18" fill="#f97316"/><circle cx="100" cy="155" r="9" fill="#fff7ed"/>
+   <rect x="74" y="176" width="18" height="18" rx="7" fill="#9a3412"/><rect x="108" y="176" width="18" height="18" rx="7" fill="#9a3412"/>
+   <path d="M70 145Q42 152 46 174" fill="none" stroke="#9a3412" stroke-width="10" stroke-linecap="round"/>
+   <rect x="30" y="38" width="140" height="100" rx="34" fill="#fb923c"/><rect x="45" y="53" width="110" height="70" rx="22" fill="#fff7ed"/>
+   <g class="bot-eyes" fill="#1e293b"><circle cx="78" cy="83" r="11"/><circle cx="122" cy="83" r="11"/><circle cx="82" cy="79" r="4" fill="#fff"/><circle cx="126" cy="79" r="4" fill="#fff"/></g>
+   <circle cx="62" cy="102" r="6" fill="#fda4af"/><circle cx="138" cy="102" r="6" fill="#fda4af"/>
+   <path data-mouth d="M87 103Q100 114 113 103" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+   <path d="M131 148Q158 160 172 138" fill="none" stroke="#9a3412" stroke-width="10" stroke-linecap="round"/>
+   <path d="M184 120L170 140" stroke="#475569" stroke-width="11" stroke-linecap="round"/>
+   <circle cx="208" cy="88" r="42" fill="#0f172a" stroke="#38bdf8" stroke-width="8"/>
+   <polyline data-spark points="178,100 192,90 204,96 218,78 238,82" fill="none" stroke="#4ade80" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g></svg>
+  <div class="bot-say" data-say dir="ltr">BTC</div>`;
+}
+let botHist = [];
+async function seedBot(){
+  try{ botHist = (await apiFetch(LIVE.http[LIVE.hi] + "/api/v3/klines?symbol=BTCUSDT&interval=1m&limit=30")).map(x=>+x[4]); paintBot(); }catch(e){ setTimeout(seedBot, 5000); }
+}
+function paintBot(){
+  const d = live.BTCUSDT;
+  if(!botHist.length || !Number.isFinite(d.p)) return;
+  const a = [...botHist.slice(1), d.p], lo = Math.min(...a), hi = Math.max(...a);
+  const pts = a.map((v,i) => (180 + i*56/(a.length-1)).toFixed(1) + "," + (104 - (v-lo)/((hi-lo)||1)*32).toFixed(1)).join(" ");
+  const up = a[a.length-1] >= a[0];
+  document.querySelectorAll("[data-spark]").forEach(e => { e.setAttribute("points", pts); e.setAttribute("stroke", up ? "#4ade80" : "#fb7185"); });
+  document.querySelectorAll("[data-mouth]").forEach(e => e.setAttribute("d", up ? "M87 103Q100 114 113 103" : "M89 109Q100 101 111 109"));
+  document.querySelectorAll("[data-say]").forEach(e => e.textContent = "BTC " + money(d.p) + (up ? " ▲" : " ▼") + " · 30 min");
+}
+setInterval(paintBot, 1000);
+setInterval(seedBot, 60000);
+
+function renderInfo(name){
+  state.page = "home"; renderHome();
+  window.location.href = officialURL(name);
+}
+
+/* ============================================================
+   9) تیکر
+   ============================================================ */
+function buildTicker(){
+  const items = COINS.map(c => {
+    const d = live[c.s+"USDT"];
+    return `<span class="tk" data-tk="${c.s}USDT"><b>${c.s}/USDT</b><span class="${sign(d.c)}">${money(d.p)} ${pct(d.c)}</span></span>`;
+  }).join("");
+  document.getElementById("ticker").innerHTML = items + items;
+}
+
+/* ============================================================
+   10) نمودار
+   ============================================================ */
+let candles = [], candlesKey = "", lastBook = null;
+
+async function loadCandles(){
+  const sym = state.pair, iv = state.interval;
+  if(candlesKey !== sym + iv){ pending = null; candles = []; candlesKey = sym + iv; view.offset = 0; view.cross = null; }
+  drawChart();
+  try{
+    const data = await apiFetch(API.klines(sym, iv));
+    if(sym !== state.pair || iv !== state.interval) return;
+    candles = data.map(x => ({t:x[0],v:+x[5],o:+x[1],h:+x[2],l:+x[3],c:+x[4]}));
+    drawChart();
+  }catch(e){}
+}
+
+/* --- جریان زندهٔ جفت‌ارز انتخاب‌شده --- */
+let pairWs = null, pairKey = "", tradeRows = [], tradeSym = "", tradesQueued = false;
+
+function closePairSocket(){
+  if(pairWs){ pairWs.onclose = pairWs.onmessage = null; pairWs.close(); }
+  pairWs = null; pairKey = "";
+}
+
+function connectPair(){
+  const sym = state.pair, iv = state.interval, key = sym + iv;
+  if(pairWs && pairKey === key) return;
+  closePairSocket();
+  const s = sym.toLowerCase();
+  const ws = new WebSocket(LIVE.ws[LIVE.wi] + `?streams=${s}@depth20@100ms/${s}@trade/${s}@kline_${iv}`);
+  pairWs = ws; pairKey = key;
+  ws.onopen = () => { loadCandles(); loadTrades(); };
+  ws.onclose = () => {
+    pairWs = null; pairKey = "";
+    setTimeout(() => { if(state.page === "trade") connectPair(); }, 2000);
+  };
+  ws.onmessage = ev => {
+    const m = JSON.parse(ev.data), d = m.data;
+    if(!d) return;
+    if(m.stream.includes("@depth")) paintBook(sym, d);
+    else if(m.stream.endsWith("@trade")){
+      if(tradeSym !== sym){ tradeRows = []; tradeSym = sym; }
+      addTrade(sym, +d.p, +d.q, d.T, d.m);
+      tradeRows.unshift({price:d.p, qty:d.q, time:d.T, isBuyerMaker:d.m});
+      tradeRows.length = Math.min(tradeRows.length, 14);
+      if(!tradesQueued){
+        tradesQueued = true;
+        setTimeout(() => { tradesQueued = false; paintTrades(); }, 200);
+      }
+    } else if(d.k && candlesKey === key && candles.length){
+      const k = d.k, c = {t:k.t, v:+k.v, o:+k.o, h:+k.h, l:+k.l, c:+k.c};
+      const last = candles[candles.length - 1];
+      if(c.t === last.t) candles[candles.length - 1] = c;
+      else if(c.t > last.t){ candles.push(c); if(view.offset > 0) view.offset++; if(candles.length > 500) candles.shift(); }
+      drawChart();
+    }
+  };
+}
+
+const view = {count:70, offset:0, cross:null};
+let tool = "", pending = null, geo = null, fullBook = null;
+const drawings = {};
+const ind = {MA:true, EMA:false, BOLL:false, VOL:true, RSI:false, MACD:false};
+const sma = (a,n) => a.map((_,i) => i < n-1 ? null : a.slice(i-n+1,i+1).reduce((x,y)=>x+y,0)/n);
+const ema = (a,n) => { let p; return a.map(v => p = p === undefined ? v : v*2/(n+1) + p*(1-2/(n+1))); };
+function boll(a){
+  const m = sma(a,20);
+  const sd = m.map((v,i) => v === null ? null : Math.sqrt(a.slice(i-19,i+1).reduce((t,x)=>t+(x-v)**2,0)/20));
+  return [m, m.map((v,i)=>v===null?null:v+2*sd[i]), m.map((v,i)=>v===null?null:v-2*sd[i])];
+}
+function rsi(a,n=14){
+  let g=0, l=0;
+  return a.map((v,i) => {
+    if(!i) return null;
+    const d = v - a[i-1], k = Math.min(i,n);
+    g = (g*(k-1) + Math.max(d,0))/k; l = (l*(k-1) + Math.max(-d,0))/k;
+    return i < n ? null : l === 0 ? 100 : 100 - 100/(1+g/l);
+  });
+}
+
+function drawChart(){
+  const cv = document.getElementById("chart");
+  if(!cv) return;
+  const box = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  cv.width = box.width*dpr; cv.height = box.height*dpr;
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const w = box.width, h = box.height, plotW = w - 62;
+  ctx.clearRect(0,0,w,h);
+  if(!candles.length) return;
+  const len = candles.length;
+  view.count = Math.max(20, Math.min(view.count, len));
+  view.offset = Math.max(0, Math.min(view.offset, len - view.count));
+  const n = Math.round(view.count), end = len - Math.round(view.offset), start = Math.max(0, end - n);
+  const vis = candles.slice(start,end), close = candles.map(c=>c.c), step = plotW/n;
+  const X = i => i*step + step/2;
+  const subs = ["VOL","RSI","MACD"].filter(k => ind[k]);
+  const subH = 72, mainB = h - 20 - subs.length*subH;
+
+  const lines = [];
+  if(ind.MA) [[7,"#f0b90b"],[25,"#e84393"],[99,"#8e6cef"]].forEach(([p,c]) => lines.push(["MA"+p, sma(close,p), c]));
+  if(ind.EMA) [[12,"#2dd4bf"],[26,"#fb923c"]].forEach(([p,c]) => lines.push(["EMA"+p, ema(close,p), c]));
+  if(ind.BOLL) boll(close).forEach((a,i) => lines.push([["BOLL","UB","LB"][i], a, "#60a5fa"]));
+
+  let hi = Math.max(...vis.map(c=>c.h)), lo = Math.min(...vis.map(c=>c.l));
+  lines.forEach(([,a]) => a.slice(start,end).forEach(v => { if(v !== null){ hi = Math.max(hi,v); lo = Math.min(lo,v); } }));
+  const scale = (min,max,t,b) => v => b - (v-min)/((max-min)||1)*(b-t);
+  const Y = scale(lo,hi,34,mainB-6);
+  const text = (t,x,y,c) => { ctx.fillStyle = c || "#848e9c"; ctx.fillText(t,x,y); };
+  const path = (a,y,c) => {
+    ctx.strokeStyle = c; ctx.beginPath(); let on = false;
+    a.slice(start,end).forEach((v,i) => { if(v === null) return; on ? ctx.lineTo(X(i),y(v)) : ctx.moveTo(X(i),y(v)); on = true; });
+    ctx.stroke();
+  };
+  const bar = (i,y0,y1,c) => { ctx.fillStyle = c; ctx.fillRect(X(i)-step*.31, Math.min(y0,y1), Math.max(1,step*.62), Math.max(1,Math.abs(y1-y0))); };
+  const col = c => c.c >= c.o ? "#0ecb81" : "#f6465d";
+  ctx.font = "10px -apple-system,sans-serif"; ctx.textAlign = "left"; ctx.lineWidth = 1;
+
+  for(let i=0;i<=4;i++){
+    const v = hi - (hi-lo)*i/4;
+    ctx.strokeStyle = "rgba(132,142,156,.15)"; ctx.beginPath(); ctx.moveTo(0,Y(v)); ctx.lineTo(plotW,Y(v)); ctx.stroke();
+    text(money(v), plotW+3, Y(v)+3);
+  }
+  vis.forEach((c,i) => {
+    ctx.strokeStyle = col(c); ctx.beginPath(); ctx.moveTo(X(i),Y(c.h)); ctx.lineTo(X(i),Y(c.l)); ctx.stroke();
+    bar(i, Y(c.o), Y(c.c), col(c));
+  });
+  lines.forEach(([,a,c]) => path(a,Y,c));
+
+  const at = view.cross ? Math.max(0, Math.min(vis.length-1, Math.floor(view.cross.x/step))) : vis.length-1;
+  const k = vis[at];
+  text(`O ${num(k.o)}  H ${num(k.h)}  L ${num(k.l)}  C ${num(k.c)}`, 2, 11, col(k));
+  let lx = 2;
+  lines.forEach(([name,a,c]) => {
+    const v = a[start+at]; if(v === null) return;
+    const t = name + " " + num(v);
+    if(lx + ctx.measureText(t).width > w) return;
+    text(t, lx, 24, c); lx += ctx.measureText(t).width + 8;
+  });
+
+  subs.forEach((s,j) => {
+    const t = mainB + j*subH, b = t + subH - 4;
+    ctx.strokeStyle = "rgba(132,142,156,.25)"; ctx.beginPath(); ctx.moveTo(0,t); ctx.lineTo(w,t); ctx.stroke();
+    if(s === "VOL"){
+      const y = scale(0, Math.max(...vis.map(c=>c.v)), t+16, b);
+      vis.forEach((c,i) => bar(i, b, y(c.v), col(c)));
+      text("VOL " + compact(k.v), 2, t+12);
+    } else if(s === "RSI"){
+      const a = rsi(close), y = scale(0,100,t+16,b);
+      [30,70].forEach(v => text(v, plotW+3, y(v)+3));
+      path(a,y,"#a78bfa");
+      text("RSI14 " + (a[start+at] === null ? "--" : num(a[start+at])), 2, t+12);
+    } else {
+      const fast = ema(close,12), slow = ema(close,26), dif = fast.map((v,i)=>v-slow[i]), dea = ema(dif,9);
+      const hist = dif.map((v,i)=>v-dea[i]);
+      const m = Math.max(...[dif,dea,hist].flatMap(a=>a.slice(start,end).map(Math.abs)));
+      const y = scale(-m,m,t+16,b);
+      hist.slice(start,end).forEach((v,i) => bar(i, y(0), y(v), v >= 0 ? "#0ecb81" : "#f6465d"));
+      path(dif,y,"#f0b90b"); path(dea,y,"#e84393");
+      text(`MACD DIF ${dif[start+at].toPrecision(4)}  DEA ${dea[start+at].toPrecision(4)}`, 2, t+12);
+    }
+  });
+
+  [0, Math.floor(vis.length/2)].forEach(i => text(timeLabel(vis[i].t), X(i)-step/2, h-6));
+  const step0 = candles.length > 1 ? candles[len-1].t - candles[len-2].t : 1;
+  geo = {step, start, lo, hi, mainB, plotW, last:len-1, lastT:candles[len-1].t, dt:step0};
+  const dx = t => X(geo.last + (t - geo.lastT)/step0 - start);
+  ctx.save(); ctx.beginPath(); ctx.rect(0,28,plotW,mainB-28); ctx.clip();
+  ctx.strokeStyle = ctx.fillStyle = "#fcd535";
+  [...(drawings[state.pair]||[]), ...(pending ? [{pts:[pending]}] : [])].forEach(d => {
+    const [a,b] = d.pts; ctx.beginPath();
+    if(d.type === "h"){ ctx.moveTo(0,Y(a.p)); ctx.lineTo(plotW,Y(a.p)); ctx.fillText(money(a.p), 2, Y(a.p)-3); }
+    else if(b){ ctx.moveTo(dx(a.t),Y(a.p)); ctx.lineTo(dx(b.t),Y(b.p)); }
+    else ctx.arc(dx(a.t),Y(a.p),3,0,7);
+    ctx.stroke();
+  });
+  ctx.restore();
+  if(view.cross){
+    ctx.setLineDash([4,4]); ctx.strokeStyle = "#848e9c"; ctx.beginPath();
+    ctx.moveTo(X(at),28); ctx.lineTo(X(at),h-20); ctx.moveTo(0,view.cross.y); ctx.lineTo(plotW,view.cross.y); ctx.stroke(); ctx.setLineDash([]);
+    if(view.cross.y < mainB) text(money(lo + (mainB-6-view.cross.y)/(mainB-40)*(hi-lo)), plotW+3, view.cross.y+3, "#fcd535");
+    text(timeLabel(k.t), Math.min(X(at), plotW-70), h-6, "#fcd535");
+  }
+}
+async function loadFullDepth(){
+  const sym = state.pair;
+  try{
+    const b = await apiFetch(LIVE.http[LIVE.hi] + `/api/v3/depth?symbol=${sym}&limit=500`);
+    if(sym === state.pair){ fullBook = b; drawDepth(); }
+  }catch(e){}
+}
+function drawDepth(){
+  const cv = document.getElementById("depth"); if(!cv || !fullBook) return;
+  const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  cv.width = r.width*dpr; cv.height = r.height*dpr;
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr,0,0,dpr,0,0);
+  const sum = a => { let t = 0; return a.map(x => [+x[0], t += +x[1]]); };
+  const bids = sum(fullBook.bids), asks = sum(fullBook.asks); if(!bids.length || !asks.length) return;
+  const mid = (bids[0][0] + asks[0][0])/2;
+  const span = Math.min(mid - bids[bids.length-1][0], asks[asks.length-1][0] - mid) || 1;
+  const inside = a => a.filter(x => Math.abs(x[0]-mid) <= span);
+  const B = inside(bids), A = inside(asks), max = Math.max(B.length ? B[B.length-1][1] : 0, A.length ? A[A.length-1][1] : 0) || 1;
+  const w = r.width, h = r.height - 14;
+  const X = p => (p - mid + span)/(2*span)*w, Y = q => h - q/max*(h-14);
+  [[B,"#0ecb81"],[A,"#f6465d"]].forEach(([a,c]) => {
+    if(!a.length) return;
+    ctx.beginPath(); ctx.moveTo(X(a[0][0]),h);
+    let y = h; a.forEach(([p,q]) => { ctx.lineTo(X(p),y); y = Y(q); ctx.lineTo(X(p),y); });
+    ctx.lineTo(X(a[a.length-1][0]),h);
+    ctx.fillStyle = c + "33"; ctx.fill(); ctx.strokeStyle = c; ctx.stroke();
+  });
+  ctx.fillStyle = "#848e9c"; ctx.font = "10px sans-serif";
+  ctx.fillText(compact(max), 2, 10); ctx.fillText(money(mid-span), 0, h+12);
+  ctx.textAlign = "center"; ctx.fillText(money(mid), w/2, h+12);
+  ctx.textAlign = "right"; ctx.fillText(money(mid+span), w, h+12);
+}
+setInterval(() => { if(state.page === "trade") loadFullDepth(); }, 3000);
+
+const timeLabel = t => new Date(t).toLocaleString("en-GB",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});
+
+/* لمس: کشیدن = جابه‌جایی، دو انگشت = زوم، نگه‌داشتن = خط‌کش */
+function bindChart(){
+  if(fullBook) fullBook = null;
+  const cv = document.getElementById("chart"); if(!cv) return;
+  const pts = new Map(); let hold, crossing = false, lastX = 0, dist = 0;
+  const pos = e => { const r = cv.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; };
+  const gap = () => { const [a,b] = [...pts.values()]; return Math.hypot(a.x-b.x, a.y-b.y); };
+  cv.addEventListener("pointerdown", e => {
+    if(tool){
+      const q = pos(e); if(!geo || q.y > geo.mainB) return;
+      const pt = {p: geo.lo + (geo.mainB-6-q.y)/(geo.mainB-40)*(geo.hi-geo.lo),
+        t: geo.lastT + (geo.start + q.x/geo.step - .5 - geo.last)*geo.dt};
+      const list = drawings[state.pair] = drawings[state.pair] || [];
+      if(tool === "h") list.push({type:"h", pts:[pt]});
+      else if(!pending){ pending = pt; return drawChart(); }
+      else { list.push({type:"t", pts:[pending,pt]}); pending = null; }
+      tool = ""; document.querySelectorAll("[data-tool]").forEach(b=>b.classList.remove("on"));
+      return drawChart();
+    }
+    cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, pos(e)); clearTimeout(hold);
+    if(pts.size === 2){ dist = gap(); view.cross = null; crossing = false; }
+    else { lastX = pos(e).x; view.cross = null; hold = setTimeout(() => { crossing = true; view.cross = pts.get(e.pointerId); drawChart(); }, 350); }
+    drawChart();
+  });
+  cv.addEventListener("pointermove", e => {
+    const p = pos(e);
+    if(!pts.has(e.pointerId)){ if(e.pointerType === "mouse"){ view.cross = p; drawChart(); } return; }
+    pts.set(e.pointerId, p);
+    if(pts.size === 2){ const g = gap(); if(g > 0){ view.count *= dist/g; dist = g; } }
+    else if(crossing) view.cross = p;
+    else {
+      const per = (cv.getBoundingClientRect().width-62)/view.count;
+      if(Math.abs(p.x-lastX) < 3) return;
+      clearTimeout(hold); view.offset += (p.x-lastX)/per; lastX = p.x;
+    }
+    drawChart();
+  });
+  const up = e => { pts.delete(e.pointerId); clearTimeout(hold); crossing = false; if(pts.size) lastX = [...pts.values()][0].x; };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  cv.addEventListener("wheel", e => { e.preventDefault(); view.count *= e.deltaY > 0 ? 1.1 : 0.9; drawChart(); }, {passive:false});
+  document.querySelectorAll("[data-tool]").forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.tool; pending = null;
+    if(k === "x"){ delete drawings[state.pair]; tool = ""; } else tool = tool === k ? "" : k;
+    document.querySelectorAll("[data-tool]").forEach(x => x.classList.toggle("on", x.dataset.tool === tool));
+    drawChart();
+  }));
+  loadFullDepth();
+  document.querySelectorAll("[data-ind]").forEach(b => b.addEventListener("click", () => {
+    ind[b.dataset.ind] = !ind[b.dataset.ind]; b.classList.toggle("on"); drawChart();
+  }));
+  document.querySelectorAll("[data-zoom]").forEach(b => b.addEventListener("click", () => {
+    const z = +b.dataset.zoom;
+    if(z) view.count *= z; else { view.count = 70; view.offset = 0; view.cross = null; }
+    drawChart();
+  }));
+}
+
+/* ============================================================
+   11) دفتر سفارش و معاملات
+   ============================================================ */
+async function loadDepth(){
+  const sym = state.pair;
+  let book;
+  try{ book = await apiFetch(API.depth(sym)); }catch(e){ return; }
+  if(sym !== state.pair) return;
+  paintBook(sym, book);
+}
+
+function paintBook(sym, book){
+  lastBook = {sym, spread: book.asks[0][0] - book.bids[0][0]};
+  const ex = document.getElementById("bookExplain");
+  if(ex) ex.innerHTML = explainBookHTML();
+  const asks = document.getElementById("asks");
+  const bids = document.getElementById("bids");
+  if(!asks || !bids) return;
+
+  const r = bookRows(book);
+  asks.innerHTML = r.asks;
+  bids.innerHTML = r.bids;
+}
+
+async function loadTrades(){
+  const box = document.getElementById("trades");
+  if(!box) return;
+  const sym = state.pair;
+  let rows;
+  try{ rows = await apiFetch(API.trades(sym)); }catch(e){ return; }
+  if(sym !== state.pair) return;
+  tradeRows = rows.reverse(); tradeSym = sym;
+  paintTrades();
+}
+
+function paintTrades(){
+  const box = document.getElementById("trades");
+  if(!box || tradeSym !== state.pair) return;
+  const rows = tradeRows;
+  box.innerHTML = rows.slice(0,14).map(t => `
+   <div class="trade-line">
+    <span class="${t.isBuyerMaker?"dn":"up"}">${num(t.price)}</span>
+    <span>${Number(t.qty).toFixed(4)}</span>
+    <span>${new Date(t.time).toLocaleTimeString()}</span>
+   </div>`).join("");
+}
+
+/* ============================================================
+   13) تم و زبان
+   ============================================================ */
+function toggleTheme(){
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.body.classList.toggle("light", state.theme === "light");
+  document.getElementById("themeBtn").textContent = state.theme === "light" ? "☀" : "☾";
+  if(state.page === "trade") drawChart();
+}
+
+function applyLang(){
+  const fa = state.lang === "fa";
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = fa ? "rtl" : "ltr";
+  document.body.dir = fa ? "rtl" : "ltr";
+  document.getElementById("loginBtn").textContent = T("login");
+  document.getElementById("regBtn").textContent = T("register");
+  document.querySelectorAll("[data-f]").forEach(h => {
+    const map = {about:"secAbout",prod:"secProd",serv:"secServ",supp:"secSupp",legal:"secLegal"};
+    h.textContent = T(map[h.dataset.f]);
+  });
+  document.querySelectorAll("[data-l]").forEach(e => {
+    e.dataset.fa = e.dataset.fa || e.textContent; e.textContent = L(e.dataset.fa);
+  });
+  document.getElementById("lang").value = state.lang;
+  const connected = LIVE.connected; setChip(connected ? "on" : "warn", connected ? "LIVE" : "…");
+  document.querySelectorAll("footer a").forEach(a => { a.href = officialURL(a.dataset.fa); });
+  closeMega(); buildNav(); buildTicker(); render();
+}
+
+document.getElementById("lang").addEventListener("change", e => {
+  state.lang = e.target.value;
+  applyLang();
+});
+
+window.addEventListener("resize", () => { if(state.page === "trade") drawChart(); });
+
+const FOOT = {"اسپات":"اسپات","فیوچرز":"futures"};
+document.querySelectorAll("footer a").forEach(a => a.addEventListener("click", e => {
+  const page = FOOT[a.dataset.fa]; if(page){ e.preventDefault(); go(page); }
+}));
+
+/* ============================================================
+   14) راه‌اندازی
+   ============================================================ */
+applyLang();
+buildTicker();
+fetchMarket();
+seedBot();
+connectSocket();
+
+setInterval(fetchMarket, 20000);
+// REST فقط وقتی جریان زنده قطع است
+setInterval(() => {
+  if(state.page === "trade" && (!pairWs || pairWs.readyState !== 1)){ loadDepth(); loadTrades(); loadCandles(); }
+}, 5000);
+</script>
+</body>
+</html>
